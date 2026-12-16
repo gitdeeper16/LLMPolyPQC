@@ -1,28 +1,35 @@
-# Pilot Environment — Probe Results v0.1
+# ENVIRONMENT — LLMPolyPQC v1.0
 
-Date: 2026-12-15
-Platform: Termux (Android), Python 3.13.13
+## Platform
+- Termux (Android)
+- Python 3.13.13
 
-## Selected reference library
-- Primary:  cryptography 48.0.1 (rust_openssl backend)
-- Location: /data/data/com.termux/files/usr/lib/python3.13/site-packages/cryptography
-- Fallback: none required
+## Generator
+- model: gemini-3.5-flash-lite (pinned)
+- SDK: google-genai (version pinned below)
+- temperature: 0.7
+- seeds: 1001–1006
 
-## Verified algorithms (functional smoke tests)
-- ML-KEM-768: PASS (shared_secret=32B, ct=1088B) — via
-  cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey
-- ML-DSA-65:  PASS (sig=3309B) — via
-  cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey
-- X25519:     PASS (shared_secret=32B) — via
-  cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey
+## Languages — runtime for evaluation
+| Language | Runtime | Version | Purpose |
+|----------|---------|---------|---------|
+| Python   | Python  | 3.13.13 | AST analyzer + verifier (v0.2) |
+| Rust     | rustc   | TBD     | AST analyzer + verifier (v1.0) |
+| Go       | go      | TBD     | AST analyzer + verifier (v1.0) |
+| C        | gcc/clang | TBD   | AST analyzer + verifier (v1.0) |
+| Java     | javac/java | TBD  | AST analyzer + verifier (v1.0) |
 
-## Libraries NOT present (noted for reproducibility)
-- oqs (liboqs-python): MISSING
-- OpenSSL CLI binary:  not in PATH
-- pqcrypto, kyber_py, dilithium_py, Crypto (pycryptodome): MISSING
+## Reference libraries (allowed)
+| Language | Libraries |
+|----------|-----------|
+| Python   | cryptography>=45, oqs, OpenSSL>=3.5 |
+| Rust     | ml-kem, ml-dsa, x25519-dalek, oqs-rs |
+| Go       | cloudflare/circl, liboqs-go |
+| C        | liboqs, OpenSSL>=3.5 |
+| Java     | bouncy-castle, liboqs-java |
 
-## Invariants preserved
-- No primitive reimplementation in any artifact.
-- Every artifact records `ENVIRONMENT` module-level constant with
-  library name + version at generation time.
-- Prompt texts unchanged; SHA-256 hashes remain valid (no re-hash).
+## Frozen library versions
+To be recorded at first artifact generation per language.
+
+## Scientific constraints
+See METHODOLOGY.md §10.
