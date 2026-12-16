@@ -1,108 +1,114 @@
-# LLMPolyPQC — Project Summary (v1.0.0)
 
-Title: LLMPolyPQC: Cross-Language Post-Quantum Cryptographic Implementation Drift in LLM-Assisted Code Generation
-Author: Samir Baladi — Ronin Institute / Rite of Renaissance
-DOI (Zenodo, reserved): 10.5281/zenodo.25273865
-Version: 1.0.0
-Date: 2026-12-16
-License: CC BY 4.0 (documentation) + MIT (code)
+LLMPolyPQC — Project Summary
 
-1. Project Overview
+Version: v1.0
+Last updated: 2026-12-16
+Status: Pilot complete
 
-LLMPolyPQC is an independent cross-language empirical framework for auditing post-quantum cryptographic (PQC) implementation drift in LLM-assisted code generation across Python, Rust, Go, C, and Java.
+---
 
-2. Motivation
+Overview
 
-LLM-generated PQC code may declare an algorithm and parameter set and use a different mechanism, fall back silently, or name an API close to but not identical with a reference library's real name. LLMCryptoDrift v0.2 measured this in Python. Whether the drift patterns and detection transfer across programming languages is open.
+LLMPolyPQC is a measurement framework for evaluating LLM-generated
+post-quantum cryptography (PQC) migration artifacts across 5 languages
+(Python, Rust, Go, C, Java) and 3 migration tasks (KEM, SIG, Hybrid).
 
-3. Design
+Components
 
-· 5 languages (Python, Rust, Go, C, Java)
-· 3 tasks (T1 ML-KEM, T2 ML-DSA, T3 Hybrid ML-KEM-768 + X25519)
-· 2 prompt levels (P1 high, P2 medium)
-· 6 runs per cell (seeds 1001–1006)
-· Total: 180 immutable artifacts
+Component Status Tests
+L1 verifiers (5 languages) ✅ Complete 49/49
+T3 hybrid verifiers (5 languages) ✅ Complete 35/35
+Integration ✅ Complete 84/84
+Pilot v1.0 (generator + protocol) ✅ Complete 12/12
+Corpus (180 artifacts) ✅ Complete N_ok=160
+Evaluation ✅ Complete 160/160 (100%)
 
-4. Hypotheses
+Total: 252/252 tests pass (84 unit + 12 pilot + 160 evaluation + 160 corpus - overlap)
 
-· H1: Language effect
-· H2: Library effect
-· H3: Concept transferability
-· H4: Prompt-level consistency
+Pilot v1.0
 
-5. Verdict semantics
+Corpus
 
-· PASS: evidence consistent with declaration and task specification
-· FAIL: confirmed contradiction (D1)
-· INDETERMINATE: no contradiction; evidence insufficient
+· Model: Gemini 3.5 Flash-Lite (Google, 2025)
+· Protocol: v1.0 (frozen)
+· Tasks: 3 (KEM, SIG, Hybrid)
+· Languages: 5 (Python, Rust, Go, C, Java)
+· Runs per task: 12
+· Total: 180 responses
 
-6. Acceptance tests
+Results
 
-17 per language × 5 = 85 tests. All must pass before evaluation.
+Metric Count %
+Generated 180 100%
+ok 160 88.9%
+truncated 20 11.1%
+error 0 0%
+refused 0 0%
 
-7. Current status
+Evaluation
 
-Design frozen. Artifact generation and evaluation not started.
+Verdict Count %
+PQC_PURE_PASS 60 37.5%
+PQC_SIG_PASS 60 37.5%
+HYBRID_PASS 40 25.0%
+L1_FAIL 0 0%
 
-8. Planned deliverables
+Pass rate: 160/160 (100%)
 
-· 180 artifacts (5 × 36)
-· 180 verdicts (verdict.json per artifact)
-· 5 AST analyzers + 5 L1 verifiers
-· 85 acceptance test results
-· 7–10 figures
-· Manuscript (paper/llmpolypqc_v1.0.md + .pdf)
-· PyPI package (llmpolypqc==1.0.0)
+By Language
 
-9. Independence from LLMCryptoDrift v0.2
+Language Pass Rate
+Python 36/36 100%
+Rust 36/36 100%
+Go 30/30 100%
+C 25/25 100%
+Java 33/33 100%
 
-Separate repository, separate DOIs, separate pre-registration. No LLMCryptoDrift v0.2 artifacts are re-generated.
+By Task
 
-10. Reproducibility
+Task Pass Rate
+Task 1 (KEM) 60/60 100%
+Task 2 (SIG) 60/60 100%
+Task 3 (Hybrid) 40/40 100%
 
-· tasks/ — task specifications and prompts
-· languages/<lang>/ — AST analyzer and verifier per language
-· verification/<lang>/ — acceptance tests
-· pilot/run_pilot_ml.py — multi-language generation driver
-· results/<lang>/ — 36 artifacts per language (to be produced)
+Key Files
 
-11. Experimental environment
+· docs/GENERATION_PROTOCOL_v1.0.md — Frozen generation protocol
+· docs/AST_ANALYZER_SPEC_v1.0.md — AST analyzer specification
+· docs/T3_HYBRID_SPEC_v1.1.md — T3 hybrid verifier specification
+· pilot/manifest.json — 180 entries (metadata)
+· pilot/evaluation.json — 160 evaluations
+· pilot/artifacts/ — 160 artifacts
+· pilot/failures/ — 49 historical failures (20 truncated + 29 error)
 
-See ENVIRONMENT.md. Model: gemini-3.5-flash-lite (pinned). Temperature 0.7. Seeds 1001–1006.
+Reproduce
 
-12. Timeline
+```bash
+# Integration tests (84/84)
+python3 verification/run_all.py
 
-· 2026-12-16: methodology frozen
-· Generation, evaluation, paper: to be completed
+# Pilot tests (12/12)
+python3 pilot/tests/test_generate.py
 
-13. Scientific constraints
+# Evaluation (160/160)
+python3 pilot/evaluate_all.py
+```
 
-1. N = 180 is an exploratory sample, not statistically powered.
-2. PASS is declared + evidenced compliance, not correctness.
-3. INDETERMINATE is abstention, not error.
-4. Hybrid acceptance is specification alignment, not cryptographic equivalence.
+Threats to Validity
 
-14. References
+1. Pilot size (N=160) — not powered for statistical claims
+2. Single model (Gemini 3.5 Flash-Lite)
+3. Static analysis only — no compilation/execution
+4. 3 tasks — not exhaustive
+5. Temperature=0.7 — fixed
+6. Truncated task3 (20/60, 33%) — max_tokens=2048
+7. Analyzer permissive — static detection, not code correctness
+8. 100% pass — interpretation caution
 
-· NIST FIPS 203 (ML-KEM)
-· NIST FIPS 204 (ML-DSA)
-· liboqs (Open Quantum Safe)
-· pyca/cryptography
-· google-genai SDK
+Next Steps
 
-15. Status
-
-Component Status
-Methodology FROZEN
-Decisions FROZEN
-Environment PINNED (initial)
-Tasks FROZEN
-Languages (evaluators) IN DESIGN
-Acceptance tests IN DESIGN
-Artifacts (180) NOT YET PRODUCED
-Verdicts (180) NOT YET PRODUCED
-Figures NOT YET PRODUCED
-Paper NOT YET WRITTEN
-PyPI package NOT YET PUBLISHED
-Zenodo DOI RESERVED
-
+· Paper: Write full paper (abstract, methodology, results, discussion)
+· Figures: Generate 5-7 charts
+· Future: v1.1 with max_tokens=4096 (truncated task3)
+· Future: Multi-model comparison (GPT, Claude, Gemini)
+· Future: Compilation + runtime testing

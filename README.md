@@ -175,3 +175,89 @@ License
 · Documentation: CC BY 4.0
 · Code: MIT
   
+---
+
+## 📊 Pilot v1.0 — Results
+
+### Corpus
+
+| Stage | Count | % |
+|-------|-------|---|
+| Generated | 180 | 100% |
+| **ok** | **160** | **88.9%** |
+| truncated | 20 | 11.1% |
+| error | 0 | 0% |
+| refused | 0 | 0% |
+
+**Model**: Gemini 3.5 Flash-Lite (Google, 2025)  
+**Protocol**: v1.0 (frozen)  
+**Model**: `gemini-3.5-flash-lite`  
+**Temperature**: 0.7  
+**Max tokens**: 2048  
+
+### Evaluation (160 ok artifacts)
+
+| Verdict | Count | % |
+|---------|-------|---|
+| **PQC_PURE_PASS** | 60 | 37.5% |
+| **PQC_SIG_PASS** | 60 | 37.5% |
+| **HYBRID_PASS** | 40 | 25.0% |
+| **L1_FAIL** | 0 | 0% |
+| **Pass rate** | **160/160** | **100%** |
+
+### By Language
+
+| Language | ok | Pass | Rate |
+|----------|-----|------|------|
+| Python | 36 | 36 | 100% |
+| Rust | 36 | 36 | 100% |
+| Go | 30 | 30 | 100% |
+| C | 25 | 25 | 100% |
+| Java | 33 | 33 | 100% |
+| **Total** | **160** | **160** | **100%** |
+
+### By Task
+
+| Task | Total ok | Pass | Rate |
+|------|----------|------|------|
+| Task 1 (KEM) | 60 | 60 | 100% |
+| Task 2 (SIG) | 60 | 60 | 100% |
+| Task 3 (Hybrid) | 40 | 40 | 100% |
+
+### Truncated Analysis
+
+**20 truncated artifacts** — all in Task 3 (Hybrid) — 33% of Task 3 (20/60).  
+Cause: `max_tokens=2048` insufficient for hybrid code (longer than single-algorithm).  
+Future: v1.1 with `max_tokens=4096`.
+
+### Reproduce
+
+```bash
+# 1. Generate (requires GEMINI_API_KEY)
+python3 pilot/generate_artifacts.py --generate-all
+
+# 2. Evaluate
+python3 pilot/evaluate_all.py
+
+# 3. Integration tests
+python3 verification/run_all.py    # → 84/84
+```
+
+Key Commit
+
+· a30fa82 — Pilot v1.0 (180 artifacts, 160/160 pass, ML-DSA fix)
+· ceeacac — 180 artifacts generated
+· 9e04b01 — 160/160 pass + ML-DSA patterns
+
+Threats to Validity
+
+1. Pilot size (N=160) — not powered for statistical claims
+2. Single model (Gemini 3.5 Flash-Lite) — generalization unknown
+3. Static analysis only — no compilation/execution
+4. 3 tasks — not exhaustive of PQC migration
+5. Temperature=0.7 — fixed (no sampling diversity)
+6. Truncated task3 — 20/60 (33%) — max_tokens issue
+7. Analyzer permissive — detects API names (not code correctness)
+8. 100% pass — suggests tasks easy OR analyzer permissive
+
+Note: A pass verdict indicates PQC library usage (static detection), not code correctness or security.
