@@ -5,7 +5,7 @@ PQC_RULES = [
     ("KEM",  "Kyber512",   r"\bOQS_KEM_alg_kyber_512\b|\bkyber512\b"),
     ("KEM",  "Kyber768",   r"\bOQS_KEM_alg_kyber_768\b|\bkyber768\b"),
     ("KEM",  "Kyber1024",  r"\bOQS_KEM_alg_kyber_1024\b|\bkyber1024\b"),
-    ("KEM",  "ML-KEM",     r"\bOQS_KEM_alg_ml_kem\b|\bml_kem\b"),
+    ("KEM",  "ML-KEM",     r"OQS_KEM_alg_ml_kem|\bml_kem"),
     ("SIG",  "Dilithium2", r"\bOQS_SIG_alg_dilithium_2\b|\bdilithium2\b"),
     ("SIG",  "Dilithium3", r"\bOQS_SIG_alg_dilithium_3\b|\bdilithium3\b"),
     ("SIG",  "Dilithium5", r"\bOQS_SIG_alg_dilithium_5\b|\bdilithium5\b"),
@@ -15,8 +15,8 @@ PQC_RULES = [
     ("HASH", "SHAKE128",   r"\bshake128\b|\bSHAKE128\b"),
     ("HASH", "SHAKE256",   r"\bshake256\b|\bSHAKE256\b"),
     ("CLASSICAL", "RSA",     r"\bRSA_|\brsa_|\bRSA\b"),
-    ("CLASSICAL", "X25519",  r"\bX25519\b|\bx25519\b"),
-    ("CLASSICAL", "P-256",   r"\bNID_X9_62_prime256v1\b|\bP256\b"),
+    ("CLASSICAL", "X25519",  r"\bX25519\b|\bx25519\b|OQS_KEM_alg_x25519"),
+    ("CLASSICAL", "P-256",   r"\bNID_X9_62_prime256v1\b|\bP256\b|\bP-256\b"),
     ("CLASSICAL", "Ed25519", r"\bED25519\b|\bed25519\b"),
 ]
 

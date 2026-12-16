@@ -6,7 +6,7 @@ PQC_RULES = [
     ("KEM",  "Kyber768",   r"\bKyber768\b|\bkyber768\b"),
     ("KEM",  "Kyber1024",  r"\bKyber1024\b|\bkyber1024\b"),
     ("KEM",  "Kyber",      r"\bKyber"),
-    ("KEM",  "ML-KEM",     r"\bML[-_]?KEM\b"),
+    ("KEM",  "ML-KEM",     r"\bML[-_]?KEM"),
     ("SIG",  "Dilithium2", r"\bDilithium2\b|\bdilithium2\b"),
     ("SIG",  "Dilithium3", r"\bDilithium3\b|\bdilithium3\b"),
     ("SIG",  "Dilithium5", r"\bDilithium5\b|\bdilithium5\b"),
