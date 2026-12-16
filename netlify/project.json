@@ -1,0 +1,107 @@
+{
+  "name": "LLMPolyPQC",
+  "title": "LLMPolyPQC: A Measurement Framework for Evaluating LLM-Generated PQC Migration Artifacts",
+  "version": "1.0",
+  "date": "2026-12-16",
+  "status": "Pilot v1.0 complete; v1.1 deferred",
+  "ids": {
+    "zenodo_doi": "10.5281/zenodo.25273865",
+    "zenodo_url": "https://doi.org/10.5281/zenodo.25273865",
+    "figshare_doi": "10.6084/m9.figshare.35342395",
+    "figshare_url": "https://doi.org/10.6084/m9.figshare.35342395",
+    "osf_doi": "10.17605/OSF.IO/TCYM7",
+    "osf_url": "https://doi.org/10.17605/OSF.IO/TCYM7",
+    "osf_id": "osf.io/tcym7",
+    "aspredicted": "https://aspredicted.org/he64nd.pdf",
+    "aspredicted_id": "332,258"
+  },
+  "repositories": {
+    "github": "https://github.com/gitdeeper16/LLMPolyPQC",
+    "gitlab": "https://gitlab.com/gitdeeper16/LLMPolyPQC",
+    "gitea": "https://gitea.com/gitdeeper16/LLMPolyPQC",
+    "codeberg": "https://codeberg.org/gitdeeper16/LLMPolyPQC",
+    "bitbucket": "https://bitbucket.org/gitdeeper16/LLMPolyPQC",
+    "pypi": "https://pypi.org/project/llmpolypqc/"
+  },
+  "author": {
+    "name": "Samir Baladi",
+    "affiliation": "Ronin Institute / Rite of Renaissance",
+    "orcid": "0009-0003-8903-0029",
+    "email": "gitdeeper@gmail.com"
+  },
+  "license": "MIT",
+  "summary": {
+    "total_generated": 180,
+    "ok": 160,
+    "truncated": 20,
+    "error": 0,
+    "refused": 0,
+    "pass_rate": "160/160 (100%)",
+    "by_language": {
+      "python": {
+        "ok": 36,
+        "pass": 36,
+        "rate": "100%"
+      },
+      "rust": {
+        "ok": 36,
+        "pass": 36,
+        "rate": "100%"
+      },
+      "go": {
+        "ok": 30,
+        "pass": 30,
+        "rate": "100%"
+      },
+      "c": {
+        "ok": 25,
+        "pass": 25,
+        "rate": "100%"
+      },
+      "java": {
+        "ok": 33,
+        "pass": 33,
+        "rate": "100%"
+      }
+    },
+    "by_task": {
+      "task1": {
+        "ok": 60,
+        "pass": 60,
+        "rate": "100%"
+      },
+      "task2": {
+        "ok": 60,
+        "pass": 60,
+        "rate": "100%"
+      },
+      "task3": {
+        "ok": 40,
+        "pass": 40,
+        "rate": "100%"
+      }
+    },
+    "final_verdicts": {
+      "PQC_PURE_PASS": 60,
+      "PQC_SIG_PASS": 60,
+      "HYBRID_PASS": 40,
+      "L1_FAIL": 0
+    }
+  },
+  "figures": [
+    "fig1_pipeline.png",
+    "fig2_verdicts.png",
+    "fig3_by_language.png",
+    "fig4_by_task.png",
+    "fig5_t3.png",
+    "fig6_truncated.png",
+    "fig7_recovery.png"
+  ],
+  "key_findings": [
+    "160/160 (100%) pass on static detection",
+    "5/5 languages 100% pass rate",
+    "3/3 tasks 100% pass rate",
+    "20/60 task3 truncated (max_tokens=2048)",
+    "29 initial 429 errors recovered via --resume"
+  ]
+}

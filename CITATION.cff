@@ -8,6 +8,7 @@ authors:
     affiliation: "Independent Researcher"
 license: "MIT"
 doi: "10.6084/m9.figshare.35342395"
+zenodo: "10.5281/zenodo.25273865"
 url: "https://doi.org/10.6084/m9.figshare.35342395"
 repository-code: "https://github.com/gitdeeper16/LLMPolyPQC"
 website: "https://llmpolypqc.netlify.app/"

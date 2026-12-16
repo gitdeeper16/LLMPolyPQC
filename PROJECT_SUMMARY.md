@@ -4,7 +4,8 @@
 > **Website**: [llmpolypqc.netlify.app](https://llmpolypqc.netlify.app/)  
 > **Paper**: [PDF](paper/LLMPolyPQC_v1.0.pdf)  
 > **Pre-registration**: [AsPredicted #332,258](https://aspredicted.org/he64nd.pdf)  
-> **OSF Registration**: [10.17605/OSF.IO/TCYM7](https://doi.org/10.17605/OSF.IO/TCYM7)
+> **OSF Registration**: [10.17605/OSF.IO/TCYM7](https://doi.org/10.17605/OSF.IO/TCYM7)  
+> **Zenodo**: [10.5281/zenodo.25273865](https://doi.org/10.5281/zenodo.25273865)
 
 
 LLMPolyPQC — Project Summary

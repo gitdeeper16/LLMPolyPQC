@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://llmpolypqc.netlify.app/sitemap.xml
