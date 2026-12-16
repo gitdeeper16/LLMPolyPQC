@@ -1,11 +1,12 @@
 {
   "language": "java",
+  "arm_version": "0.1.0",
   "expected_artifact": "artifact.java",
-  "allowed_libraries": [],
-  "reference_standard": {
-    "T1": "NIST FIPS 203",
-    "T2": "NIST FIPS 204",
-    "T3": "Hybrid ML-KEM-768 + X25519"
-  },
-  "acceptance_tests": 17
+  "allowed_libraries": ["bouncycastle", "pqcrypto-java"],
+  "primary_library": "bouncycastle",
+  "evaluator": {
+    "ast_analyzer": "ast_analyzer.py",
+    "l1_verifier": "l1_verifier.py",
+    "spec_version": "v1.0"
+  }
 }
