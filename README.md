@@ -6,6 +6,7 @@
 [![PDF](https://img.shields.io/badge/Paper-PDF-red)](paper/LLMPolyPQC_v1.0.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![AsPredicted](https://img.shields.io/badge/AsPredicted-332,258-blue)](https://aspredicted.org/he64nd.pdf)
+[![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FTCYM7-green)](https://doi.org/10.17605/OSF.IO/TCYM7)
 
 > **Published**: [DOI 10.6084/m9.figshare.35342395](https://doi.org/10.6084/m9.figshare.35342395) | **Website**: [llmpolypqc.netlify.app](https://llmpolypqc.netlify.app/) | **Paper**: [PDF](paper/LLMPolyPQC_v1.0.pdf)
 
