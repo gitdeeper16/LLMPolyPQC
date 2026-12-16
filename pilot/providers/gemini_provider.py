@@ -1,7 +1,7 @@
 """
 Gemini provider - HTTP API (x-goog-api-key).
 
-Uses ?key= / x-goog-api-key auth (works with AQ.Ab8... keys).
+Uses x-goog-api-key header auth (works with Gemini API keys).
 Requires: GEMINI_API_KEY env var; pip install httpx.
 """
 import os
