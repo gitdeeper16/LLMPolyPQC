@@ -30,7 +30,7 @@ PQC_RULES = [
     ("HASH", "SHAKE256",   r"\bshake256\b"),
     # classical (for hybrid detection)
     ("CLASSICAL", "RSA",     r"\brsa\b"),
-    ("CLASSICAL", "X25519",  r"\bx25519\b"),
+    ("CLASSICAL", "X25519",  r"\bx25519|\bX25519"),
     ("CLASSICAL", "P-256",   r"\bp256\b|\bp-256\b|\bsecp256r1\b"),
     ("CLASSICAL", "Ed25519", r"\bed25519\b"),
 ]
