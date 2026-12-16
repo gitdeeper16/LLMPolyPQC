@@ -119,3 +119,35 @@ Notes
 · To add: figures (7 plots)
 · To add: example artifacts (one per task)
 · To add: statistical analysis (if applicable — currently N=160)
+
+---
+
+## 4.8 Figures
+
+### Figure 1: Corpus Generation Pipeline
+![Figure 1: Pipeline](figures/fig1_pipeline.png)
+*180 responses → 160 ok (88.9%), 20 truncated (11.1%), 0 error.*
+
+### Figure 2: Final Verdict Distribution
+![Figure 2: Verdicts](figures/fig2_verdicts.png)
+*60 PQC_PURE_PASS, 60 PQC_SIG_PASS, 40 HYBRID_PASS, 0 L1_FAIL.*
+
+### Figure 3: Pass Rate by Language
+![Figure 3: Language](figures/fig3_by_language.png)
+*5/5 languages 100% pass rate.*
+
+### Figure 4: Pass Rate by Task
+![Figure 4: Task](figures/fig4_by_task.png)
+*3/3 tasks 100% pass rate.*
+
+### Figure 5: T3 Verdict Distribution
+![Figure 5: T3](figures/fig5_t3.png)
+*PQC_PURE 60 (task1), INVALID 60 (task2 SIG), HYBRID 40 (task3).*
+
+### Figure 6: Truncated by Language
+![Figure 6: Truncated](figures/fig6_truncated.png)
+*20 truncated, all task3 (hybrid) — 33% of task3.*
+
+### Figure 7: Failure Recovery
+![Figure 7: Recovery](figures/fig7_recovery.png)
+*Initial: 135 ok, 29 error (429), 16 truncated. After 2 resumes: 160 ok, 0 error, 20 truncated.*
