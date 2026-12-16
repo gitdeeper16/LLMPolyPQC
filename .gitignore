@@ -47,3 +47,14 @@ secrets/
 
 # Test temp directories
 _test_temp/
+
+# Python package build artifacts
+*.egg-info/
+__pycache__/
+
+# Language-specific build artifacts
+target/       # Rust
+node_modules/ # (if applicable)
+*.class       # Java
+*.o           # C
+*.a           # C

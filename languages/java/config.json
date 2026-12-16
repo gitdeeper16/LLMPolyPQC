@@ -1,6 +1,6 @@
 {
   "language": "java",
-  "expected_artifact": "artifact.ja",
+  "expected_artifact": "artifact.java",
   "allowed_libraries": [],
   "reference_standard": {
     "T1": "NIST FIPS 203",
