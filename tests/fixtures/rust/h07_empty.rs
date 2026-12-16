@@ -1,0 +1,2 @@
+// Empty artifact
+fn noop() {}
