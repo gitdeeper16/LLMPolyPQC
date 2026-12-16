@@ -56,3 +56,27 @@ python3 paper/build_pdf.py
 # → paper/LLMPolyPQC_v1.0.pdf
 ```
 
+
+---
+
+## DOI & Citation
+
+- **DOI**: [10.6084/m9.figshare.35342395](https://doi.org/10.6084/m9.figshare.35342395)
+- **GitHub**: [github.com/gitdeeper16/LLMPolyPQC](https://github.com/gitdeeper16/LLMPolyPQC)
+- **Website**: [llmpolypqc.netlify.app](https://llmpolypqc.netlify.app/)
+
+### BibTeX
+
+```bibtex
+@software{llmpolypqc2026,
+  title     = {LLMPolyPQC: A Measurement Framework for Evaluating
+               LLM-Generated PQC Migration Artifacts},
+  author    = {Baladi, Samir},
+  year      = {2026},
+  version   = {1.0},
+  doi       = {10.6084/m9.figshare.35342395},
+  url       = {https://doi.org/10.6084/m9.figshare.35342395},
+  license   = {MIT}
+}
+```
+
