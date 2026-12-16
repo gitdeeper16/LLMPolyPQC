@@ -1,0 +1,43 @@
+# pilot/config.yaml - LLMPolyPQC Pilot v1.0
+# Frozen before generation. See docs/GENERATION_PROTOCOL_v1.0.md
+
+generation:
+  protocol_version: "1.0"
+  corpus_size: 180
+  language_distribution:
+    python: 36
+    rust: 36
+    go: 36
+    c: 36
+    java: 36
+  tasks_per_language: 3
+  runs_per_task: 12
+
+provider:
+  name: "stub"
+  base_url: null
+  api_key_env: "OPENAI_API_KEY"
+
+model:
+  name: null
+  version: null
+  temperature: 0.7
+  max_tokens: 2048
+  top_p: 1.0
+  seed: null
+
+paths:
+  artifacts_root: "pilot/artifacts"
+  failures_root: "pilot/failures"
+  prompts_root: "pilot/prompts"
+  tasks_root: "pilot/tasks"
+  manifest: "pilot/manifest.json"
+
+preservation:
+  no_postprocessing: true
+  keep_failures: true
+  overwrite_existing: false
+
+validation:
+  artifact_hash_algorithm: "sha256"
+  prompt_hash_algorithm: "sha256"
