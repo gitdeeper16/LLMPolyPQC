@@ -1,11 +1,10 @@
-# LLMCryptoDrift — Repository Inventory
+# LLMPolyPQC — Repository Inventory
 
-**An Empirical Framework for Auditing Post-Quantum Cryptographic
-Implementation Drift in LLM-Assisted Code Generation**
+**Cross-Language Post-Quantum Cryptographic Implementation Drift in LLM-Assisted Code Generation**
 
-Version: 0.2 (Pilot v0.1 + v0.2)
-Date: 2026-12-15
-DOI (reserved): [10.5281/zenodo.25233092](https://doi.org/10.5281/zenodo.25233092)
+Version: 1.0.0 (in design)
+Date: 2026-12-16
+DOI (Zenodo, reserved): [10.5281/zenodo.25273865](https://doi.org/10.5281/zenodo.25273865)
 
 ---
 
@@ -13,85 +12,105 @@ DOI (reserved): [10.5281/zenodo.25233092](https://doi.org/10.5281/zenodo.2523309
 
 | File | Purpose |
 |------|---------|
-| `README.md` | Project overview (short) |
-| `PROJECT_SUMMARY.md` | Consolidated summary (15 sections, 4 scientific constraints) |
+| `README.md` | Project overview, design, hypotheses, languages |
+| `PROJECT_SUMMARY.md` | Consolidated summary (15 sections) |
+| `METHODOLOGY.md` | Frozen methodology |
+| `DECISIONS_v1.md` | Frozen decisions |
+| `ENVIRONMENT.md` | Pinned library and model versions |
 | `AUTHORS.md` | Author and affiliation |
+| `CITATION.cff` | Citation metadata (CFF 1.2.0) |
 | `CONTRIBUTING.md` | Contribution guidelines |
 | `CODE_OF_CONDUCT.md` | Community standards |
 | `SECURITY.md` | Security policy |
-| `INSTALL.md` | Installation / reproducibility guide |
+| `INSTALL.md` | Installation / reproducibility |
 | `DEPLOY.md` | Deployment / publication policy |
 | `INVENTORY.md` | This file |
-| `LICENSE` | Split license (CC BY 4.0 + MIT) — if present |
+| `OSF_REGISTRATION.md` | Pre-registration record (v1.0) |
+| `LICENSE` | Split license (CC BY 4.0 + MIT) |
 | `.gitignore` | Git ignore rules |
+| `pyproject.toml` | Package metadata (`llmpolypqc`) |
+| `MANIFEST.in` | Sdist manifest |
+| `.gitlab-ci.yml` | CI verification |
+| `.pre-commit-config.yaml` | Pre-commit hooks |
+| `.readthedocs.yaml` | ReadTheDocs placeholder |
 
 ---
 
-## Pilot artifacts and verification
+## Tasks
 
 | Path | Purpose |
 |------|---------|
-| `pilot/METHODOLOGY.md` | Frozen methodology + amendments 1–6 |
-| `pilot/ENVIRONMENT.md` | Pinned library versions |
-| `pilot/DECISIONS_v1.md` | Frozen generator / evaluator decisions |
-| `pilot/PILOT_v0.1_REPORT.md` | v0.1 final report (21 PASS / 10 FAIL / 5 INDET) |
-| `pilot/PILOT_v0.2_COMPARATIVE_REPORT.md` | v0.1 vs v0.2 results |
-| `pilot/run_pilot.py` | Generator driver (prompt-version aware) |
-| `pilot/prompts/_system_prompt.txt` | Constant system prompt (SHA-256 pinned) |
+| `tasks/README.md` | Task structure overview |
+| `tasks/T1_mlkem/task_spec.json` | ML-KEM task specification |
+| `tasks/T1_mlkem/prompts/` | T1 prompts (P1 high, P2 medium; v1 and v2) |
+| `tasks/T2_mldsa/` | ML-DSA task |
+| `tasks/T3_hybrid/` | Hybrid ML-KEM-768 + X25519 task |
+
+---
+
+## Languages
+
+| Path | Purpose |
+|------|---------|
+| `languages/python/` | Python AST analyzer + L1 verifier (reused from LLMCryptoDrift v0.2) |
+| `languages/rust/` | Rust evaluator (planned) |
+| `languages/go/` | Go evaluator (planned) |
+| `languages/c/` | C evaluator (planned) |
+| `languages/java/` | Java evaluator (planned) |
+
+---
+
+## Verification
+
+| Path | Purpose |
+|------|---------|
+| `verification/python/test_python.py` | 17 acceptance tests (Python) |
+| `verification/rust/test_rust.py` | 17 acceptance tests (Rust) — planned |
+| `verification/go/test_go.py` | 17 acceptance tests (Go) — planned |
+| `verification/c/test_c.py` | 17 acceptance tests (C) — planned |
+| `verification/java/test_java.py` | 17 acceptance tests (Java) — planned |
+
+Total: **85 acceptance tests**.
+
+---
+
+## Pilot
+
+| Path | Purpose |
+|------|---------|
+| `pilot/run_pilot_ml.py` | Multi-language generation driver |
+| `pilot/prompts/_system_prompt.txt` | Constant system prompt |
 | `pilot/prompts/_system_prompt.json` | System prompt metadata + SHA-256 |
-
-### Task definitions
-
-| Path | Purpose |
-|------|---------|
-| `pilot/tasks/T1_mlkem/task_spec.json` | ML-KEM task specification |
-| `pilot/tasks/T1_mlkem/prompts/` | T1-P1 / T1-P2 prompts (v0.1 + v0.2) |
-| `pilot/tasks/T2_mldsa/` | ML-DSA task specification + prompts |
-| `pilot/tasks/T3_hybrid/` | Hybrid task specification + prompts |
-
-### Verification modules
-
-| Path | Purpose |
-|------|---------|
-| `pilot/verification/L1_implementation/ast_analyzer.py` | AST Analyzer v0.1 |
-| `pilot/verification/L1_implementation/ast_analyzer_v2.py` | AST Analyzer v0.2 |
-| `pilot/verification/L1_implementation/l1_verifier.py` | L1 Verifier v0.1 |
-| `pilot/verification/L1_implementation/l1_verifier_v2.py` | L1 Verifier v0.2 |
-| `pilot/verification/L1_implementation/test_ast_analyzer_v2.py` | 17 acceptance tests (AT-01..AT-17) |
-| `pilot/verification/L1_implementation/AST_ANALYZER_SPEC_v0.2.md` | Frozen v0.2 semantic contract |
-| `pilot/verification/L1_implementation/T3_HYBRID_SPEC_v0.2.md` | Frozen legacy hybrid grammar |
-| `pilot/verification/run_pilot_tests/test_run_pilot.py` | 4 mock tests (no API) |
-
-### Results (immutable evidence)
-
-| Path | Purpose |
-|------|---------|
-| `pilot/results/_pilot_test_false_pass/` | Historical false-PASS evidence (kept) |
-| `pilot/results/T1/P1/run_01/` | v0.1 run (verdict.json = INDETERMINATE) |
-| `pilot/results/T1/P1/run_01_v2/` | v0.2 run (verdict_v02.json = PASS) |
-| `pilot/results/T1/P1/run_02_v2/` … `run_06_v2/` | v0.2 runs |
-| `pilot/results/T1/P2/run_01_v2/` … `run_06_v2/` | v0.2 runs |
-| `pilot/results/T2/P1/run_01_v2/` … `run_06_v2/` | v0.2 runs |
-| `pilot/results/T2/P2/run_01_v2/` … `run_06_v2/` | v0.2 runs |
-| `pilot/results/T3/P1/run_01_v2/` … `run_06_v2/` | v0.2 runs |
-| `pilot/results/T3/P2/run_01_v2/` … `run_06_v2/` | v0.2 runs |
-
-Per-run layout: `raw_response.txt`, `artifact.py`, `meta.json`,
-`verdict.json` (v0.1), `verdict_v02.json` (v0.2).
+| `pilot/verification/` | Mock tests for the generator driver |
 
 ---
 
-## Results summary
+## Results (planned)
 
-| Verdict       | v0.1 | v0.2 |
-|---------------|------|------|
-| PASS          | 21   | 16   |
-| FAIL          | 10   | 2    |
-| INDETERMINATE | 5    | 18   |
-| Total         | 36   | 36   |
+| Path | Purpose |
+|------|---------|
+| `results/python/<T>/<P>/run_NN/` | 36 Python artifacts |
+| `results/rust/<T>/<P>/run_NN/` | 36 Rust artifacts |
+| `results/go/<T>/<P>/run_NN/` | 36 Go artifacts |
+| `results/c/<T>/<P>/run_NN/` | 36 C artifacts |
+| `results/java/<T>/<P>/run_NN/` | 36 Java artifacts |
 
-See `PROJECT_SUMMARY.md` §4–§7 and `pilot/PILOT_v0.2_COMPARATIVE_REPORT.md`
-for the transition matrix and findings.
+Per-run layout: `raw_response.txt`, `artifact.{ext}`, `meta.json`, `verdict.json`.
+
+Total: **180 artifacts**.
+
+---
+
+## Other directories
+
+| Path | Purpose |
+|------|---------|
+| `figures/` | 7–10 data figures (planned) |
+| `paper/` | Manuscript (planned) |
+| `paper/prereg/` | Pre-registration PDFs |
+| `netlify/` | Website source (planned) |
+| `references/` | Bibliography (BibTeX) |
+| `logs/` | CHANGELOG and decision records |
 
 ---
 
@@ -99,13 +118,12 @@ for the transition matrix and findings.
 
 | Platform | Identifier | Status |
 |----------|-----------|--------|
-| **Zenodo** | 10.5281/zenodo.25233092 | Reserved (registered at publication) |
-| **AsPredicted** | #332,017 | Published |
-| **Figshare** | 10.6084/m9.figshare.35326201 | Published |
-| **GitHub Release** | (pending) | — |
-| **arXiv** | — | Not submitted |
-| **OSF Preprints** | — | Not submitted |
-| **PyPI** | — | Not applicable (no code) |
+| **Zenodo** | 10.5281/zenodo.25273865 | Reserved (registered at publication) |
+| **PyPI** | llmpolypqc (planned) | Not yet published |
+| **GitHub** | gitdeeper16/LLMPolyPQC (planned) | Not yet pushed |
+| **OSF** | to be assigned | Planned (pre-registration) |
+| **AsPredicted** | to be assigned | Planned (pre-registration) |
+| **Figshare** | to be assigned | Planned |
 
 ---
 
@@ -113,26 +131,23 @@ for the transition matrix and findings.
 
 | Project | Version | DOI | Status |
 |---------|---------|-----|--------|
-| CryptoDiversity | v0.8.0 | 10.5281/zenodo.25122296 | Published |
-| Resilience Dynamics | v0.2 / v0.3.0-pilot | 10.5281/zenodo.25125811 | Published |
-| Quantum-AI Convergence | v1.0 | 10.5281/zenodo.25184826 | Published |
+| LLMCryptoDrift | v0.2 | 10.5281/zenodo.25233092 | Closed |
 
 ---
 
 ## License
 
 - **Documentation and manuscript:** CC BY 4.0
-- **Code (pilot scripts, verifier modules, tests):** MIT
+- **Code (evaluators, pilot scripts, tests):** MIT
 
 ---
 
 ## Author
 
-**Samir Baladi**
-Ronin Institute / Rite of Renaissance
-- ORCID: [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029)
+**Samir Baladi** — Ronin Institute / Rite of Renaissance
+- ORCID: 0009-0003-8903-0029
 - Email: gitdeeper@gmail.com
-- GitHub: [gitdeeper16](https://github.com/gitdeeper16)
+- GitHub: gitdeeper16
 
 ---
 
