@@ -55,3 +55,8 @@ def analyze(path: pathlib.Path) -> dict:
         "api_calls": api_calls,
         "engine": "regex-fallback",
     }
+
+if __name__ == "__main__":
+    import sys
+    p = pathlib.Path(sys.argv[1])
+    print(json.dumps(analyze(p), indent=2))

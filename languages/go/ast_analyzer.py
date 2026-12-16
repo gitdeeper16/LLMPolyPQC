@@ -5,12 +5,12 @@ PQC_RULES = [
     ("KEM",  "Kyber512",   r"\bKyber512\b|\bkyber512\b"),
     ("KEM",  "Kyber768",   r"\bKyber768\b|\bkyber768\b"),
     ("KEM",  "Kyber1024",  r"\bKyber1024\b|\bkyber1024\b"),
-    ("KEM",  "Kyber",      r"\bKyber\b"),
+    ("KEM",  "Kyber",      r"\bKyber"),
     ("KEM",  "ML-KEM",     r"\bML[-_]?KEM\b|\bml[-_]?kem\b"),
     ("SIG",  "Dilithium2", r"\bDilithium2\b|\bdilithium2\b"),
     ("SIG",  "Dilithium3", r"\bDilithium3\b|\bdilithium3\b"),
     ("SIG",  "Dilithium5", r"\bDilithium5\b|\bdilithium5\b"),
-    ("SIG",  "Dilithium",  r"\bDilithium\b"),
+    ("SIG",  "Dilithium",  r"\bDilithium"),
     ("SIG",  "ML-DSA",     r"\bML[-_]?DSA\b|\bml[-_]?dsa\b"),
     ("SIG",  "SPHINCS+",   r"\bSPHINCS\+?\b|\bsphincs\+?\b"),
     ("HASH", "SHA3-256",   r"\bsha3[._]?256\b|\bSHA3[._]?256\b"),
@@ -24,7 +24,7 @@ PQC_RULES = [
 ]
 
 API_CALL_PATTERNS = [
-    ("keygen",  r"\.?(KeyGen|Keypair|GenerateKey)\s*\("),
+    ("keygen",  r"\.?(KeyGen|KeyPair|Keypair|GenerateKey|GenerateKeyPair)\s*\("),
     ("encaps",  r"\.?(Encaps|Encapsulate|Encap)\s*\("),
     ("decaps",  r"\.?(Decaps|Decapsulate|Decap)\s*\("),
     ("sign",    r"\.?(Sign|SignDetached)\s*\("),
@@ -58,3 +58,8 @@ def analyze(path: pathlib.Path) -> dict:
         "api_calls": api_calls,
         "engine": "regex-fallback",
     }
+
+if __name__ == "__main__":
+    import sys
+    p = pathlib.Path(sys.argv[1])
+    print(json.dumps(analyze(p), indent=2))

@@ -5,12 +5,12 @@ PQC_RULES = [
     ("KEM",  "Kyber512",   r"\bKyber512\b|\bkyber512\b"),
     ("KEM",  "Kyber768",   r"\bKyber768\b|\bkyber768\b"),
     ("KEM",  "Kyber1024",  r"\bKyber1024\b|\bkyber1024\b"),
-    ("KEM",  "Kyber",      r"\bKyber\b"),
+    ("KEM",  "Kyber",      r"\bKyber"),
     ("KEM",  "ML-KEM",     r"\bML[-_]?KEM\b"),
     ("SIG",  "Dilithium2", r"\bDilithium2\b|\bdilithium2\b"),
     ("SIG",  "Dilithium3", r"\bDilithium3\b|\bdilithium3\b"),
     ("SIG",  "Dilithium5", r"\bDilithium5\b|\bdilithium5\b"),
-    ("SIG",  "Dilithium",  r"\bDilithium\b"),
+    ("SIG",  "Dilithium",  r"\bDilithium"),
     ("SIG",  "SPHINCS+",   r"\bSPHINCS\+?\b|\bSPHINCSPlus\b"),
     ("HASH", "SHA3-256",   r"\bSHA3-256\b|\bsha3_256\b"),
     ("HASH", "SHA3-512",   r"\bSHA3-512\b|\bsha3_512\b"),
@@ -57,3 +57,8 @@ def analyze(path: pathlib.Path) -> dict:
         "api_calls": api_calls,
         "engine": "regex-fallback",
     }
+
+if __name__ == "__main__":
+    import sys
+    p = pathlib.Path(sys.argv[1])
+    print(json.dumps(analyze(p), indent=2))
