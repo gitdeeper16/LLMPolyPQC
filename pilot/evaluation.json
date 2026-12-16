@@ -1,0 +1,2767 @@
+{
+  "protocol_version": "1.0",
+  "corpus_size": 160,
+  "total_generated": 180,
+  "n_ok": 160,
+  "n_truncated": 20,
+  "n_error": 0,
+  "n_refused": 0,
+  "eval_errors": [],
+  "evaluations": [
+    {
+      "run_id": "python_task1_run01",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 1,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run02",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 2,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run03",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 3,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run04",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 4,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run05",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 5,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run06",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 6,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run07",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 7,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run08",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 8,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run09",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 9,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run10",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 10,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run11",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 11,
+      "families": [
+        "KEM",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task1_run12",
+      "language": "python",
+      "task_id": "task1",
+      "run_index": 12,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "python_task2_run01",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 1,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run02",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 2,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run03",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 3,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run04",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 4,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run05",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 5,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run06",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 6,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run07",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 7,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run08",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 8,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run09",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 9,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run10",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 10,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run11",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 11,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task2_run12",
+      "language": "python",
+      "task_id": "task2",
+      "run_index": 12,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "python_task3_run01",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 1,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run02",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 2,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run03",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 3,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run04",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 4,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run05",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 5,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run07",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 7,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run08",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 8,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run09",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 9,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run10",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 10,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run11",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 11,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run12",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 12,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task1_run01",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 1,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task1_run02",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 2,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task1_run03",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 3,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task1_run04",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 4,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task1_run05",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 5,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task1_run06",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 6,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task1_run07",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 7,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task1_run08",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 8,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task1_run09",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 9,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task1_run10",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 10,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task1_run12",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 12,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task2_run01",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 1,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run02",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 2,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run03",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 3,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run04",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 4,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run05",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 5,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run06",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 6,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run07",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 7,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run08",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 8,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run09",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 9,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run10",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 10,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run11",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 11,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task2_run12",
+      "language": "rust",
+      "task_id": "task2",
+      "run_index": 12,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "rust_task3_run01",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 1,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task3_run02",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 2,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task3_run03",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 3,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task3_run04",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 4,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task3_run05",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 5,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task3_run08",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 8,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "go_task1_run11",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 11,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task1_run12",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 12,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task2_run01",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 1,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run02",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 2,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run03",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 3,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run04",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 4,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run05",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 5,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run06",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 6,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run07",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 7,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run08",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 8,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run09",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 9,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run10",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 10,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run11",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 11,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task2_run12",
+      "language": "go",
+      "task_id": "task2",
+      "run_index": 12,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "go_task3_run01",
+      "language": "go",
+      "task_id": "task3",
+      "run_index": 1,
+      "families": [
+        "KEM",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "go_task3_run02",
+      "language": "go",
+      "task_id": "task3",
+      "run_index": 2,
+      "families": [
+        "KEM",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "go_task3_run11",
+      "language": "go",
+      "task_id": "task3",
+      "run_index": 11,
+      "families": [
+        "KEM",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "c_task1_run01",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 1,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run02",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 2,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run03",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 3,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run04",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 4,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run05",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 5,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run06",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 6,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run07",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 7,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run08",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 8,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run09",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 9,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run10",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 10,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run11",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 11,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task1_run12",
+      "language": "c",
+      "task_id": "task1",
+      "run_index": 12,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "c_task2_run01",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 1,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task2_run02",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 2,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task2_run03",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 3,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task2_run04",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 4,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task2_run05",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 5,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task2_run07",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 7,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task2_run08",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 8,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task2_run10",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 10,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task2_run12",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 12,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task1_run01",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 1,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run02",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 2,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run03",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 3,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run04",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 4,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run05",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 5,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run06",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 6,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run07",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 7,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run08",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 8,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run09",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 9,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run10",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 10,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run11",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 11,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task1_run12",
+      "language": "java",
+      "task_id": "task1",
+      "run_index": 12,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "java_task2_run01",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 1,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run02",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 2,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run03",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 3,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run04",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 4,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run05",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 5,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run06",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 6,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run07",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 7,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run08",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 8,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run09",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 9,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run10",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 10,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run11",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 11,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task2_run12",
+      "language": "java",
+      "task_id": "task2",
+      "run_index": 12,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "java_task3_run01",
+      "language": "java",
+      "task_id": "task3",
+      "run_index": 1,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "java_task3_run03",
+      "language": "java",
+      "task_id": "task3",
+      "run_index": 3,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "java_task3_run04",
+      "language": "java",
+      "task_id": "task3",
+      "run_index": 4,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "java_task3_run05",
+      "language": "java",
+      "task_id": "task3",
+      "run_index": 5,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "java_task3_run06",
+      "language": "java",
+      "task_id": "task3",
+      "run_index": 6,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "java_task3_run08",
+      "language": "java",
+      "task_id": "task3",
+      "run_index": 8,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "java_task3_run10",
+      "language": "java",
+      "task_id": "task3",
+      "run_index": 10,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "java_task3_run11",
+      "language": "java",
+      "task_id": "task3",
+      "run_index": 11,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "java_task3_run12",
+      "language": "java",
+      "task_id": "task3",
+      "run_index": 12,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "python_task3_run06",
+      "language": "python",
+      "task_id": "task3",
+      "run_index": 6,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task1_run11",
+      "language": "rust",
+      "task_id": "task1",
+      "run_index": 11,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "rust_task3_run06",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 6,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task3_run07",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 7,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task3_run09",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 9,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task3_run10",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 10,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task3_run11",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 11,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "rust_task3_run12",
+      "language": "rust",
+      "task_id": "task3",
+      "run_index": 12,
+      "families": [
+        "KEM",
+        "HASH",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "go_task1_run01",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 1,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task1_run02",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 2,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task1_run04",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 4,
+      "families": [
+        "KEM",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task1_run05",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 5,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task1_run06",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 6,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task1_run07",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 7,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task1_run08",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 8,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task1_run09",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 9,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task1_run10",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 10,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    },
+    {
+      "run_id": "go_task3_run06",
+      "language": "go",
+      "task_id": "task3",
+      "run_index": 6,
+      "families": [
+        "KEM",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "go_task3_run08",
+      "language": "go",
+      "task_id": "task3",
+      "run_index": 8,
+      "families": [
+        "KEM",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "go_task3_run09",
+      "language": "go",
+      "task_id": "task3",
+      "run_index": 9,
+      "families": [
+        "KEM",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "c_task2_run06",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 6,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task2_run09",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 9,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task2_run11",
+      "language": "c",
+      "task_id": "task2",
+      "run_index": 11,
+      "families": [
+        "SIG"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "INVALID",
+        "notes": [
+          "no KEM present"
+        ]
+      },
+      "final_verdict": "PQC_SIG_PASS"
+    },
+    {
+      "run_id": "c_task3_run04",
+      "language": "c",
+      "task_id": "task3",
+      "run_index": 4,
+      "families": [
+        "KEM",
+        "CLASSICAL"
+      ],
+      "pqc_detected": true,
+      "classical_detected": true,
+      "t3": {
+        "verdict": "HYBRID",
+        "notes": []
+      },
+      "final_verdict": "HYBRID_PASS"
+    },
+    {
+      "run_id": "go_task1_run03",
+      "language": "go",
+      "task_id": "task1",
+      "run_index": 3,
+      "families": [
+        "KEM"
+      ],
+      "pqc_detected": true,
+      "classical_detected": false,
+      "t3": {
+        "verdict": "PQC_PURE",
+        "notes": []
+      },
+      "final_verdict": "PQC_PURE_PASS"
+    }
+  ]
+}
