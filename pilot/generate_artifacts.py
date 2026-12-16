@@ -27,6 +27,7 @@ except ImportError:
 
 from pilot.providers.stub_provider import StubProvider
 from pilot.providers.openai_provider import OpenAIProvider
+from pilot.providers.gemini_provider import GeminiProvider
 
 EXT = {"python": "py", "rust": "rs", "go": "go", "c": "c", "java": "java"}
 LANGUAGES = ["python", "rust", "go", "c", "java"]
@@ -74,6 +75,8 @@ def get_provider(config):
         return StubProvider()
     if name == "openai":
         return OpenAIProvider()
+    if name == "gemini":
+        return GeminiProvider()
     raise ValueError(f"unknown provider: {name}")
 
 
@@ -133,17 +136,21 @@ def cmd_generate(config, manifest, limit=None, resume=False, language=None, task
                 artifact_dir.mkdir(parents=True, exist_ok=True)
                 artifact_path = artifact_dir / f"run{i:02d}.{EXT[lang]}"
 
-                if resume and artifact_path.exists():
+                if resume:
                     found = next((e for e in manifest["entries"]
                                   if e.get("run_id") == run_id), None)
                     if found:
-                        current_hash = sha256_file(artifact_path)
-                        if current_hash == found.get("artifact_hash"):
-                            print(f"skip {run_id} (hash matches)")
+                        st = found.get("status")
+                        if st == "ok":
+                            art_path = ROOT / found["artifact_path"]
+                            if art_path.exists() and sha256_file(art_path) == found["artifact_hash"]:
+                                print(f"skip {run_id} (ok + hash match)")
+                                continue
+                        elif st in ("truncated", "refused"):
+                            print(f"skip {run_id} (final: {st})")
                             continue
-                        else:
-                            print(f"hash mismatch {run_id} - preserving existing (no overwrite)")
-                            continue
+                        # st == "error" -> retry
+                        print(f"retry {run_id} (was error)")
 
                 if limit is not None and gen_count >= limit:
                     print(f"limit reached ({limit})")
