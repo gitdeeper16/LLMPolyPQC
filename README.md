@@ -261,3 +261,17 @@ Threats to Validity
 8. 100% pass — suggests tasks easy OR analyzer permissive
 
 Note: A pass verdict indicates PQC library usage (static detection), not code correctness or security.
+
+---
+
+## 📄 Paper
+
+- **[LLMPolyPQC_v1.0.pdf](paper/LLMPolyPQC_v1.0.pdf)** — full paper (26 pages, 404 KB)
+- [paper/](paper/) — Markdown sources + build script
+
+### Rebuild PDF
+
+```
+python3 paper/build_pdf.py
+```
+
