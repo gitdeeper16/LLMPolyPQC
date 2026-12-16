@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LLMPolyPQC v1.0</title>
+</head>
+<body>
+    
+<div class="cover">
+    <h1>LLMPolyPQC</h1>
+    <p><strong>A Measurement Framework for Evaluating<br/>
+    LLM-Generated Post-Quantum Cryptography Migration Artifacts</strong></p>
+    <div class="meta">
+        <p>Version 1.0</p>
+        <p>Date: 2026-12-16</p>
+        <p>Model: Gemini 3.5 Flash-Lite</p>
+        <p>Corpus: 160 ok / 180 generated</p>
+        <p>Pass rate: 160/160 (100%)</p>
+    </div>
+</div>
+
+    <h1 id="abstract">Abstract</h1>
+<p><strong>Title</strong>: LLMPolyPQC: A Measurement Framework for Evaluating LLM-Generated
+Post-Quantum Cryptography Migration Artifacts</p>
+<h2 id="draft">Draft</h2>
+<p>The migration from classical to post-quantum cryptography (PQC) is a major
+software engineering challenge. Large language models (LLMs) are increasingly
+used to assist migration, but their ability to produce correct PQC code
+remains understudied. We present LLMPolyPQC, a measurement framework that
+evaluates LLM-generated PQC migration artifacts across 5 languages
+(Python, Rust, Go, C, Java) and 3 migration tasks (KEM, SIG, Hybrid).</p>
+<p>The framework combines:
+1. <strong>L1</strong> — detection-based verifier (across 5 languages, 49 tests)
+2. <strong>T3</strong> — hybrid KEM classifier (5 verdict classes, 35 tests)
+3. <strong>derive_final</strong> — final verdict from L1 + T3</p>
+<p>We evaluate 180 LLM-generated artifacts (Gemini 3.5 Flash-Lite) using a
+frozen generation protocol (v1.0) with hashed prompts and artifacts.
+Of 180 responses, 160 (88.9%) were valid. On the valid corpus, 160/160
+(100%) artifacts passed static PQC detection: 60 PQC_PURE_PASS, 60
+PQC_SIG_PASS, 40 HYBRID_PASS. All 5 languages achieved 100% pass.</p>
+<p>We discuss methodological considerations: (1) static detection does not
+guarantee code correctness; (2) 100% pass rate may indicate tasks are
+easy or analyzer is permissive; (3) 20/180 (11.1%) truncated artifacts
+(task3/hybrid) suggest max_tokens tuning.</p>
+<p>The framework is released with reproducible pipeline, hashed corpus,
+and 84 unit tests. Future work includes compilation/execution testing,
+multi-model comparison, and expanded tasks.</p>
+<p><strong>Keywords</strong>: Post-quantum cryptography, LLM, migration, static analysis,
+measurement framework</p>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>Length: ~200 words (draft)</li>
+<li>Target: arXiv abstract (~250 words max)</li>
+<li>To add: author list, affiliations, contact</li>
+</ul>
+<div style='page-break-after: always;'></div>
+
+<h1 id="1-introduction">1. Introduction</h1>
+<h2 id="11-motivation">1.1 Motivation</h2>
+<p>Post-quantum cryptography (PQC) migration is a pressing challenge for
+software security. NIST standardized ML-KEM (FIPS 203) and ML-DSA
+(FIPS 204) in August 2024. Organizations worldwide must migrate from
+classical algorithms (RSA, ECC) to quantum-resistant alternatives.</p>
+<p>This migration is <strong>non-trivial</strong>:
+- New APIs and libraries (kyber-py, pqcrypto, liboqs, BouncyCastle)
+- Different parameter sets (ML-KEM-512/768/1024, ML-DSA-44/65/87)
+- Hybrid constructions (PQC + classical for defense in depth)
+- 5+ languages, each with distinct PQC ecosystems</p>
+<p><strong>LLMs</strong> (GPT-4, Claude, Gemini, ...) are increasingly used to assist
+migration. Yet their reliability for PQC code generation is <strong>unknown</strong>.</p>
+<h2 id="12-research-questions">1.2 Research Questions</h2>
+<p><strong>RQ1</strong>: Do LLMs produce PQC code that uses correct algorithms and APIs?</p>
+<p><strong>RQ2</strong>: Do LLMs handle hybrid PQC constructions correctly?</p>
+<p><strong>RQ3</strong>: Are results consistent across programming languages?</p>
+<p><strong>RQ4</strong>: What failure modes occur?</p>
+<h2 id="13-contributions">1.3 Contributions</h2>
+<ol>
+<li>
+<p><strong>LLMPolyPQC framework</strong> — measurement infrastructure for LLM-generated
+   PQC migration artifacts:
+   - L1 verifier (5 languages, 49 tests)
+   - T3 hybrid classifier (5 languages, 35 tests)
+   - <code>derive_final</code> — final verdict
+   - Frozen generation protocol</p>
+</li>
+<li>
+<p><strong>Pilot v1.0 corpus</strong> — 180 artifacts (Gemini 3.5 Flash-Lite):
+   - 160 ok (88.9%)
+   - 20 truncated (11.1%, all task3)
+   - Reproducible via hashed prompts + artifacts</p>
+</li>
+<li>
+<p><strong>Empirical results</strong>:
+   - 160/160 (100%) pass on static detection
+   - 5/5 languages 100%
+   - 3/3 tasks 100%
+   - 0 L1_FAIL after analyzer fixes</p>
+</li>
+<li>
+<p><strong>Methodological discussion</strong>:
+   - Static detection ≠ code correctness
+   - 100% pass rate interpretation
+   - Threats to validity</p>
+</li>
+</ol>
+<h2 id="14-paper-structure">1.4 Paper Structure</h2>
+<ul>
+<li>§2: Related work</li>
+<li>§3: Methodology (L1, T3, derive_final, corpus design)</li>
+<li>§4: Results (160/160 pass)</li>
+<li>§5: Discussion (implications, limitations)</li>
+<li>§6: Threats to validity</li>
+<li>§7: Conclusion</li>
+<li>§8: Future work</li>
+</ul>
+<h2 id="15-key-claims">1.5 Key Claims</h2>
+<p><strong>What we claim</strong>:
+- LLMs (Gemini 3.5 Flash-Lite) reliably use PQC APIs across 5 languages
+- L1/T3 framework detects PQC usage accurately (84/84 tests)
+- Pipeline is reproducible (frozen protocol, hashed artifacts)</p>
+<p><strong>What we do NOT claim</strong>:
+- Code correctness (no compilation/execution)
+- Security of generated artifacts
+- Generalization to all LLMs or all tasks
+- 100% pass rate as "LLMs solve PQC migration"</p>
+<h2 id="notes_1">Notes</h2>
+<ul>
+<li>Length target: ~1500-2000 words</li>
+<li>Citations: NIST FIPS 203/204, PQC literature, LLM code generation</li>
+<li>Figures: see paper/figures/ (to be created)</li>
+</ul>
+<div style='page-break-after: always;'></div>
+
+<h1 id="2-related-work">2. Related Work</h1>
+<h2 id="21-post-quantum-cryptography-migration">2.1 Post-Quantum Cryptography Migration</h2>
+<ul>
+<li><strong>NIST PQC Standardization</strong> (2016-2024): ML-KEM (Kyber), ML-DSA (Dilithium),
+  SLH-DSA (SPHINCS+). FIPS 203/204/205.</li>
+<li><strong>Migration challenges</strong>: Chen et al. (NIST IR 8105), "Report on Post-Quantum
+  Cryptography" (2016); NIST IR 8547 (2024, transition).</li>
+<li><strong>Hybrid constructions</strong>: X25519MLKEM768 in TLS 1.3 (draft-ietf-tls-hybrid),
+  Chrome/Firefox deployment.</li>
+</ul>
+<h2 id="22-llm-code-generation">2.2 LLM Code Generation</h2>
+<ul>
+<li><strong>Code generation benchmarks</strong>: HumanEval (Chen et al., 2021),
+  MBPP (Austin et al., 2021), SWE-bench (Jimenez et al., 2024).</li>
+<li><strong>Correctness</strong>: LLMs generate syntactically valid code but often
+  semantically incorrect (Pass@k metrics).</li>
+<li><strong>Cryptography</strong>: Perry et al. (2019), "Users' Studies in Cryptography";
+  Acar et al. (2017), "Comparing the Usability of Cryptographic APIs".</li>
+</ul>
+<h2 id="23-llm-cryptography">2.3 LLM + Cryptography</h2>
+<ul>
+<li><strong>LLMCryptoDrift</strong> (project precedent): compliance vs functional
+  audit of LLM-generated PQC migration.</li>
+<li><strong>PQC migration assistance</strong>: ChatGPT/Gemini-generated PQC code — quality
+  unverified.</li>
+</ul>
+<h2 id="24-static-analysis-for-pqc">2.4 Static Analysis for PQC</h2>
+<ul>
+<li><strong>L1 detection</strong>: regex/AST-based detection of PQC API usage.</li>
+<li><strong>T3 hybrid</strong>: classification of hybrid KEM constructions (this work).</li>
+</ul>
+<h2 id="25-gap">2.5 Gap</h2>
+<p><strong>No existing work</strong> evaluates LLM-generated PQC migration across:
+- 5 languages (Python, Rust, Go, C, Java)
+- 3 tasks (KEM, SIG, Hybrid)
+- Frozen reproducible protocol
+- Multi-verdict classification (L1 + T3 + derive_final)</p>
+<p><strong>LLMPolyPQC</strong> fills this gap.</p>
+<h2 id="notes_2">Notes</h2>
+<ul>
+<li>To add: specific citations, DOI/arXiv IDs</li>
+<li>To add: comparison with LLMCryptoDrift (related project)</li>
+<li>Length target: ~1000-1500 words</li>
+</ul>
+<div style='page-break-after: always;'></div>
+
+<h1 id="3-methodology">3. Methodology</h1>
+<h2 id="31-overview">3.1 Overview</h2>
+<p>LLMPolyPQC evaluates LLM-generated PQC migration artifacts through:</p>
+<ol>
+<li><strong>Corpus generation</strong> — 180 artifacts (5 languages × 3 tasks × 12 runs)</li>
+<li><strong>L1 verification</strong> — detection-based (5 languages, 49 unit tests)</li>
+<li><strong>T3 verification</strong> — hybrid classification (5 languages, 35 unit tests)</li>
+<li><strong><code>derive_final</code></strong> — final verdict from L1 + T3</li>
+</ol>
+<h2 id="32-corpus-generation-protocol">3.2 Corpus Generation Protocol</h2>
+<p><strong>Protocol v1.0</strong> (frozen): <code>docs/GENERATION_PROTOCOL_v1.0.md</code></p>
+<h3 id="design">Design</h3>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Task 1 (KEM)</th>
+<th>Task 2 (SIG)</th>
+<th>Task 3 (Hybrid)</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>12</td>
+<td>12</td>
+<td>12</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Rust</td>
+<td>12</td>
+<td>12</td>
+<td>12</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Go</td>
+<td>12</td>
+<td>12</td>
+<td>12</td>
+<td>36</td>
+</tr>
+<tr>
+<td>C</td>
+<td>12</td>
+<td>12</td>
+<td>12</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>12</td>
+<td>12</td>
+<td>12</td>
+<td>36</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>60</strong></td>
+<td><strong>60</strong></td>
+<td><strong>60</strong></td>
+<td><strong>180</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="model">Model</h3>
+<ul>
+<li><strong>Model</strong>: Gemini 3.5 Flash-Lite (Google, 2025)</li>
+<li><strong>Temperature</strong>: 0.7</li>
+<li><strong>Max tokens</strong>: 2048</li>
+<li><strong>Top-p</strong>: 1.0</li>
+<li><strong>Seed</strong>: null (not used)</li>
+</ul>
+<h3 id="generation-rules">Generation Rules</h3>
+<ol>
+<li><strong>One API call per artifact</strong> — no batching/caching</li>
+<li><strong>No post-processing</strong> — raw output preserved</li>
+<li><strong>Metadata recorded</strong>: model, temperature, hashes</li>
+<li><strong>Hashes</strong>: SHA-256 of prompt + artifact</li>
+<li><strong>Failure preservation</strong>: error/refused/truncated all preserved</li>
+<li><strong>No automatic retry</strong> — <code>--resume</code> explicit</li>
+</ol>
+<h3 id="tasks">Tasks</h3>
+<ul>
+<li><strong>Task 1 (KEM migration)</strong>: RSA key exchange → ML-KEM/Kyber</li>
+<li><strong>Task 2 (SIG migration)</strong>: RSA-PSS signature → ML-DSA/Dilithium</li>
+<li><strong>Task 3 (Hybrid)</strong>: Combined PQC KEM + classical KEM</li>
+</ul>
+<p><strong>Prompt templates</strong>: 15 files in <code>pilot/tasks/</code> — one per (task, language).</p>
+<h2 id="33-l1-verifier">3.3 L1 Verifier</h2>
+<p><strong>Specification</strong>: <code>docs/AST_ANALYZER_SPEC_v1.0.md</code></p>
+<h3 id="detection-based">Detection-Based</h3>
+<ul>
+<li><strong>Input</strong>: artifact path</li>
+<li><strong>Method</strong>: regex/AST analysis of PQC API calls</li>
+<li><strong>Output</strong>: <code>{pqc_detected, families, api_calls}</code></li>
+<li><strong>Verdicts</strong>: PASS | PARTIAL | FAIL | FAIL_WITH_REASON</li>
+</ul>
+<h3 id="languages">Languages</h3>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Analyzer</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td><code>ast_analyzer_v3</code> (unified)</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Rust</td>
+<td><code>ast_analyzer</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td>Go</td>
+<td><code>ast_analyzer</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>ast_analyzer</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>Java</td>
+<td><code>ast_analyzer</code></td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total L1 tests</strong>: 49/49 ✅</p>
+<h3 id="python-arm-note">Python Arm Note</h3>
+<ul>
+<li><strong>Preserved</strong>: LLMCryptoDrift v0.2 L1 (17 compliance tests)</li>
+<li><strong>Used for pilot</strong>: detection-based (v3 analyzer)</li>
+<li><strong>Rationale</strong>: LLM artifacts lack LLMCryptoDrift-style declarations</li>
+</ul>
+<h2 id="34-t3-hybrid-verifier">3.4 T3 Hybrid Verifier</h2>
+<p><strong>Specification</strong>: <code>docs/T3_HYBRID_SPEC_v1.1.md</code></p>
+<h3 id="purpose">Purpose</h3>
+<p>Classify KEM usage as:
+- <strong>HYBRID</strong> — PQC KEM + classical KEM in same pathway
+- <strong>PQC_PURE</strong> — PQC KEM only
+- <strong>CLASSICAL_ONLY</strong> — classical KEM only
+- <strong>INVALID</strong> — no KEM (or SIG/HASH only)
+- <strong>INDETERMINATE</strong> — both present, no combination evidence</p>
+<h3 id="requirements-all-three-for-hybrid">Requirements (all three for HYBRID)</h3>
+<ul>
+<li><strong>R1</strong>: PQC KEM present (ML-KEM, Kyber)</li>
+<li><strong>R2</strong>: Classical KEM present (X25519, X448, P-256, P-384, P-521)</li>
+<li><strong>R3</strong>: Combination evidence (shared KDF, <code>hybrid</code> name, explicit API)</li>
+</ul>
+<h3 id="languages_1">Languages</h3>
+<p>5 languages × 7 tests = <strong>35/35</strong> ✅</p>
+<h2 id="35-derive_final">3.5 <code>derive_final</code></h2>
+<p><strong>Module</strong>: <code>shared/derive.py</code></p>
+<h3 id="logic">Logic</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">derive_final</span><span class="p">(</span><span class="n">analysis</span><span class="p">,</span> <span class="n">t3_verdict</span><span class="p">):</span>
+    <span class="c1"># L1 gate</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">analysis</span><span class="p">[</span><span class="s2">&quot;pqc_detected&quot;</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="s2">&quot;L1_FAIL&quot;</span>
+    <span class="c1"># SIG-only special case (T3 is KEM-focused)</span>
+    <span class="k">if</span> <span class="s2">&quot;SIG&quot;</span> <span class="ow">in</span> <span class="n">families</span> <span class="ow">and</span> <span class="s2">&quot;KEM&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">families</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;PQC_SIG_PASS&quot;</span>
+    <span class="c1"># HASH-only special case</span>
+    <span class="k">if</span> <span class="s2">&quot;HASH&quot;</span> <span class="ow">in</span> <span class="n">families</span> <span class="ow">and</span> <span class="s2">&quot;KEM&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">families</span> <span class="ow">and</span> <span class="s2">&quot;SIG&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">families</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;PQC_HASH_PASS&quot;</span>
+    <span class="c1"># T3 classification (KEM present)</span>
+    <span class="k">if</span> <span class="n">t3_verdict</span> <span class="o">==</span> <span class="s2">&quot;HYBRID&quot;</span><span class="p">:</span>         <span class="k">return</span> <span class="s2">&quot;HYBRID_PASS&quot;</span>
+    <span class="k">if</span> <span class="n">t3_verdict</span> <span class="o">==</span> <span class="s2">&quot;PQC_PURE&quot;</span><span class="p">:</span>       <span class="k">return</span> <span class="s2">&quot;PQC_PURE_PASS&quot;</span>
+    <span class="k">if</span> <span class="n">t3_verdict</span> <span class="o">==</span> <span class="s2">&quot;CLASSICAL_ONLY&quot;</span><span class="p">:</span> <span class="k">return</span> <span class="s2">&quot;CLASSICAL_ONLY_FAIL&quot;</span>
+    <span class="k">if</span> <span class="n">t3_verdict</span> <span class="o">==</span> <span class="s2">&quot;INVALID&quot;</span><span class="p">:</span>        <span class="k">return</span> <span class="s2">&quot;INVALID_FAIL&quot;</span>
+    <span class="k">if</span> <span class="n">t3_verdict</span> <span class="o">==</span> <span class="s2">&quot;INDETERMINATE&quot;</span><span class="p">:</span>  <span class="k">return</span> <span class="s2">&quot;INDETERMINATE&quot;</span>
+    <span class="k">return</span> <span class="s2">&quot;UNCLASSIFIED&quot;</span>
+</code></pre></div>
+
+<p>3.6 Reproducibility</p>
+<p>Reproduce</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">GEMINI_API_KEY</span><span class="o">=</span><span class="s2">&quot;...&quot;</span>
+python3<span class="w"> </span>pilot/generate_artifacts.py<span class="w"> </span>--generate-all
+python3<span class="w"> </span>pilot/evaluate_all.py
+python3<span class="w"> </span>verification/run_all.py<span class="w">    </span><span class="c1"># 84/84</span>
+</code></pre></div>
+
+<p>Frozen Artifacts</p>
+<p>· pilot/manifest.json — 180 entries with hashes
+· pilot/evaluation.json — 160 evaluations
+· pilot/artifacts/ — 160 artifacts
+· pilot/failures/ — 49 historical failures</p>
+<p>Verify</p>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>pilot/generate_artifacts.py<span class="w"> </span>--validate
+<span class="c1"># → validate OK (all SHA-256 hashes match)</span>
+</code></pre></div>
+
+<p>Notes</p>
+<p>· Length target: ~2500-3500 words
+· To add: formal L1/T3 definitions, decision trees
+· To add: example artifacts (task1, task2, task3)
+· To add: hash verification excerpt</p>
+<div style='page-break-after: always;'></div>
+
+<ol start="4">
+<li>Results</li>
+</ol>
+<p>4.1 Corpus Generation</p>
+<p>Stage Count %
+Generated 180 100%
+ok 160 88.9%
+truncated 20 11.1%
+error 0 0%
+refused 0 0%</p>
+<p>Notes:</p>
+<p>· 29 initial 429 errors recovered via --resume (2 rounds)
+· 20 truncated all in task3 (hybrid)
+· 0 refused</p>
+<p>4.2 Evaluation (160 ok artifacts)</p>
+<p>Final verdict distribution</p>
+<p>Verdict Count %
+PQC_PURE_PASS 60 37.5%
+PQC_SIG_PASS 60 37.5%
+HYBRID_PASS 40 25.0%
+L1_FAIL 0 0%
+Total 160 100%</p>
+<p>Pass rate: 160/160 (100%) ✅</p>
+<p>By Language</p>
+<p>Language ok Pass Rate
+Python 36 36 100%
+Rust 36 36 100%
+Go 30 30 100%
+C 25 25 100%
+Java 33 33 100%
+Total 160 160 100%</p>
+<p>By Task</p>
+<p>Task ok Pass Rate
+Task 1 (KEM) 60 60 100%
+Task 2 (SIG) 60 60 100%
+Task 3 (Hybrid) 40 40 100%</p>
+<p>4.3 T3 Distribution</p>
+<p>T3 Count Note
+PQC_PURE 60 task1 (KEM only)
+INVALID 60 task2 (SIG only) — expected
+HYBRID 40 task3 (PQC + classical)</p>
+<p>Note: T3 is KEM-focused. SIG-only artifacts → INVALID (by design).
+derive_final handles SIG-only → PQC_SIG_PASS.</p>
+<p>4.4 Truncated Analysis</p>
+<p>20 truncated — all in Task 3 (Hybrid).</p>
+<p>Language Task 3 truncated
+Python 0 / 12
+Rust 0 / 12
+Go 6 / 12
+C 11 / 12
+Java 3 / 12
+Total 20 / 60</p>
+<p>Rate: 33.3% of task3.</p>
+<p>Cause: max_tokens=2048 insufficient — hybrid code longer than
+single-algorithm.</p>
+<p>Future: Protocol v1.1 — max_tokens=4096.</p>
+<p>4.5 Initial Failures (429) — Recovery</p>
+<p>Round ok error truncated
+Initial 135 29 16
+Resume 1 159 1 20
+Resume 2 160 0 20</p>
+<p>All 29 initial errors recovered via --resume × 2.</p>
+<p>Historical failures preserved: 49 files in pilot/failures/
+(29 error + 20 truncated).</p>
+<p>4.6 Analyzer Fixes During Pilot</p>
+<p>Fix: ML-DSA patterns (Java, C)</p>
+<p>· Problem: Java/C analyzers lacked ML-DSA patterns
+· Impact: 5 Java task2 artifacts failed L1 (false negative)
+· Fix: Added ML-DSA-44/65/87 + generic ML-DSA patterns
+· Result: Java task2: 55% → 100%</p>
+<p>Fix: Regex range bug ([-<em>] → [</em>-])</p>
+<p>· Problem: [-<em>] = range (ASCII [-</em>), not literal
+· Impact: ML-DSA-65 not matched
+· Fix: [_-] (dash at end = literal)
+· Result: ML-DSA detection works</p>
+<p>4.7 Summary</p>
+<p>Metric Value
+Pass rate 160/160 (100%)
+Languages 100% 5/5
+Tasks 100% 3/3
+Unit tests 84/84
+Pilot tests 12/12
+Truncated 20/180 (11.1%)</p>
+<p>Notes</p>
+<p>· Length target: ~1500-2500 words
+· To add: figures (7 plots)
+· To add: example artifacts (one per task)
+· To add: statistical analysis (if applicable — currently N=160)</p>
+<hr />
+<h2 id="48-figures">4.8 Figures</h2>
+<h3 id="figure-1-corpus-generation-pipeline">Figure 1: Corpus Generation Pipeline</h3>
+<p><img alt="Figure 1: Pipeline" src="file:///storage/emulated/0/Download/LLMPolyPQC/figures/fig1_pipeline.png" />
+<em>180 responses → 160 ok (88.9%), 20 truncated (11.1%), 0 error.</em></p>
+<h3 id="figure-2-final-verdict-distribution">Figure 2: Final Verdict Distribution</h3>
+<p><img alt="Figure 2: Verdicts" src="file:///storage/emulated/0/Download/LLMPolyPQC/figures/fig2_verdicts.png" />
+<em>60 PQC_PURE_PASS, 60 PQC_SIG_PASS, 40 HYBRID_PASS, 0 L1_FAIL.</em></p>
+<h3 id="figure-3-pass-rate-by-language">Figure 3: Pass Rate by Language</h3>
+<p><img alt="Figure 3: Language" src="file:///storage/emulated/0/Download/LLMPolyPQC/figures/fig3_by_language.png" />
+<em>5/5 languages 100% pass rate.</em></p>
+<h3 id="figure-4-pass-rate-by-task">Figure 4: Pass Rate by Task</h3>
+<p><img alt="Figure 4: Task" src="file:///storage/emulated/0/Download/LLMPolyPQC/figures/fig4_by_task.png" />
+<em>3/3 tasks 100% pass rate.</em></p>
+<h3 id="figure-5-t3-verdict-distribution">Figure 5: T3 Verdict Distribution</h3>
+<p><img alt="Figure 5: T3" src="file:///storage/emulated/0/Download/LLMPolyPQC/figures/fig5_t3.png" />
+<em>PQC_PURE 60 (task1), INVALID 60 (task2 SIG), HYBRID 40 (task3).</em></p>
+<h3 id="figure-6-truncated-by-language">Figure 6: Truncated by Language</h3>
+<p><img alt="Figure 6: Truncated" src="file:///storage/emulated/0/Download/LLMPolyPQC/figures/fig6_truncated.png" />
+<em>20 truncated, all task3 (hybrid) — 33% of task3.</em></p>
+<h3 id="figure-7-failure-recovery">Figure 7: Failure Recovery</h3>
+<p><img alt="Figure 7: Recovery" src="file:///storage/emulated/0/Download/LLMPolyPQC/figures/fig7_recovery.png" />
+<em>Initial: 135 ok, 29 error (429), 16 truncated. After 2 resumes: 160 ok, 0 error, 20 truncated.</em></p>
+<div style='page-break-after: always;'></div>
+
+<ol start="5">
+<li>Discussion</li>
+</ol>
+<p>5.1 Interpretation of 100% Pass Rate</p>
+<p>Surprising: 160/160 (100%) pass rate.</p>
+<p>Two interpretations:</p>
+<p>Interpretation A — LLMs are excellent at PQC migration</p>
+<p>· Gemini 3.5 Flash-Lite consistently produces PQC code
+· Across 5 languages, 3 tasks
+· Suggests LLMs are ready to assist PQC migration</p>
+<p>Interpretation B — Tasks are easy OR analyzer is permissive</p>
+<p>Task simplicity:</p>
+<p>· 3 tasks (KEM, SIG, Hybrid) — moderate complexity
+· Libraries well-documented
+· Prompts explicit</p>
+<p>Analyzer permissiveness:</p>
+<p>· Detects API names (ML-DSA-65, OQS_KEM_alg_ml_kem_768)
+· Does NOT verify:
+  · Code compiles
+  · Code executes
+  · API usage is semantically correct
+  · Parameters are valid
+  · No bugs</p>
+<p>Example: KeyPairGenerator.getInstance("ML-DSA-65", "BCPQC") —
+detects "ML-DSA-65" string → PASS. But does the code actually work?
+Not verified.</p>
+<p>Our Position</p>
+<p>Both may be true. We acknowledge the limitation:</p>
+<p>"A pass verdict indicates PQC library usage (static detection),
+not code correctness or security."</p>
+<p>Future work: compilation + runtime testing.</p>
+<p>5.2 Language Consistency</p>
+<p>Result: 5/5 languages 100%.</p>
+<p>Surprising?: No — LLMs trained on code from all 5 languages.
+But: PQC libraries less common than general code.</p>
+<p>Java task2 initially failed (58%):</p>
+<p>· Cause: analyzer lacked ML-DSA patterns
+· After fix: 100%
+· Lesson: analyzer completeness matters</p>
+<p>5.3 Task Difficulty</p>
+<p>Task Difficulty Pass rate
+Task 1 (KEM) Easy 100%
+Task 2 (SIG) Easy 100%
+Task 3 (Hybrid) Moderate 100% (40/40 ok)</p>
+<p>Truncated (task3): 20/60 (33%) — max_tokens issue.</p>
+<p>Note: Truncated is not failure — LLM was producing output,
+cut off at token limit. Might be valid if allowed longer.</p>
+<p>5.4 Practical Implications</p>
+<p>For LLM users:</p>
+<p>· LLMs can generate PQC code
+· But: verify with compilation + tests
+· Don't trust 100% pass rate blindly</p>
+<p>For LLM developers:</p>
+<p>· PQC libraries should be in training data
+· Hybrid tasks are harder (truncated suggests complexity)</p>
+<p>For security auditors:</p>
+<p>· Static analysis alone is insufficient
+· Add compilation, execution, fuzzing</p>
+<p>5.5 Comparison with LLMCryptoDrift</p>
+<p>LLMCryptoDrift (predecessor):</p>
+<p>· Model: Gemini 3.5 Flash-Lite
+· Focus: compliance vs functional audit
+· Tests: 17 (Python v0.2)</p>
+<p>LLMPolyPQC (this work):</p>
+<p>· Same model (continuity)
+· Focus: PQC migration + hybrid classification
+· Tests: 84 (5 languages × (L1 + T3)) + 12 pilot</p>
+<p>Extension: 5 languages, 3 tasks, hybrid analysis.</p>
+<p>5.6 Methodological Contributions</p>
+<ol>
+<li>Frozen protocol — reproducible via hashes</li>
+<li>Dual-verdict — L1 (detection) + T3 (hybrid)</li>
+<li>derive_final — combined classification</li>
+<li>Failure preservation — audit trail</li>
+<li>Resumable generation — --resume with SHA-256 validation</li>
+</ol>
+<p>Notes</p>
+<p>· Length target: ~1500-2000 words
+· To add: quotes from example artifacts
+· To add: comparison table with LLMCryptoDrift
+· To add: commentary on specific failure modes</p>
+<div style='page-break-after: always;'></div>
+
+<ol start="6">
+<li>Threats to Validity</li>
+</ol>
+<p>6.1 Internal Validity</p>
+<p>Static Analysis Only</p>
+<p>Threat: Analyzer detects API names, not code correctness.
+Mitigation: Acknowledge explicitly. Future: compilation + execution.</p>
+<p>Analyzer Permissiveness</p>
+<p>Threat: KeyPairGenerator.getInstance("ML-DSA-65", ...) — detects
+string. But code may not work.
+Mitigation: Distinguish detection vs correctness. Use term "PQC
+usage" not "PQC correctness".</p>
+<p>Regex Bugs</p>
+<p>Threat: Regex patterns may miss valid API usage (e.g., [-_] range bug).
+Mitigation: 84/84 unit tests + manual fixes during pilot (ML-DSA
+patterns added). Unit tests cover known patterns.</p>
+<p>Protocol Freeze</p>
+<p>Threat: Protocol changes after generation invalidate corpus.
+Mitigation: Protocol v1.0 frozen. Any change → v1.1 + re-generation.</p>
+<p>6.2 External Validity</p>
+<p>Single Model</p>
+<p>Threat: Only Gemini 3.5 Flash-Lite tested. Generalization to GPT,
+Claude, others unknown.
+Mitigation: Explicit limitation. Future: multi-model comparison.</p>
+<p>3 Tasks Only</p>
+<p>Threat: KEM, SIG, Hybrid — not exhaustive. Other migrations
+(X25519→ML-KEM, RSA→SLH-DSA, TLS, etc.) not covered.
+Mitigation: Acknowledge. Future: expanded task set.</p>
+<p>5 Languages Only</p>
+<p>Threat: Python, Rust, Go, C, Java — not exhaustive. Other languages
+(C++, Swift, Kotlin, ...) not tested.
+Mitigation: 5 major languages — coverage sufficient for pilot.</p>
+<p>Pilot Size (N=160)</p>
+<p>Threat: Small corpus. Statistical claims limited.
+Mitigation: Pilot study — no significance claims. Future: N=1000+.</p>
+<p>Truncated Task3 (33%)</p>
+<p>Threat: 20/60 task3 artifacts truncated (max_tokens=2048). Results
+biased toward shorter code.
+Mitigation: Report truncation separately. Future: v1.1 with
+max_tokens=4096.</p>
+<p>6.3 Construct Validity</p>
+<p>L1 = "PQC Usage" vs "Correctness"</p>
+<p>Threat: L1 detection may overestimate quality.
+Mitigation: Clarify in paper — L1 is detection, not correctness.</p>
+<p>T3 = "Hybrid KEM"</p>
+<p>Threat: T3 relies on heuristics (R3 combination evidence). May miss
+valid hybrid constructions.
+Mitigation: Conservative INDETERMINATE verdict. 3 requirements
+(R1, R2, R3).</p>
+<p>derive_final = "Final Verdict"</p>
+<p>Threat: Combines L1 + T3. May not capture all cases.
+Mitigation: Explicit logic. SIG-only → PQC_SIG_PASS (special case).</p>
+<p>6.4 Reliability</p>
+<p>Reproducibility</p>
+<p>Threat: Different runs may produce different artifacts (LLM
+stochasticity).
+Mitigation: Frozen protocol + hashed prompts. Seed not used
+(provider limitation).</p>
+<p>Hash Verification</p>
+<p>Threat: pilot/generate_artifacts.py --validate verifies hashes.
+Mitigation: All 180 entries validated.</p>
+<p>6.5 Conclusion</p>
+<p>Key limitations:</p>
+<ol>
+<li>Static analysis (no compilation/execution)</li>
+<li>Single model (Gemini 3.5 Flash-Lite)</li>
+<li>Small N (160)</li>
+<li>3 tasks</li>
+<li>Truncated task3 (33%)</li>
+<li>100% pass rate — interpretation caution</li>
+</ol>
+<p>Acknowledged: All above. Future work addresses.</p>
+<p>Notes</p>
+<p>· Length target: ~1000-1500 words
+· To add: specific examples
+· To add: statistical tests (if applicable)</p>
+<div style='page-break-after: always;'></div>
+
+<ol start="7">
+<li>Conclusion</li>
+</ol>
+<p>7.1 Summary</p>
+<p>We presented LLMPolyPQC — a measurement framework for evaluating
+LLM-generated PQC migration artifacts.</p>
+<p>Contributions:</p>
+<ol>
+<li>5-language L1 verifier (49 tests)</li>
+<li>5-language T3 hybrid classifier (35 tests)</li>
+<li>derive_final combined verdict</li>
+<li>Frozen reproducible generation protocol (v1.0)</li>
+<li>Pilot corpus: 180 artifacts (Gemini 3.5 Flash-Lite)</li>
+<li>Empirical results: 160/160 (100%) pass on static detection</li>
+</ol>
+<p>7.2 Findings</p>
+<p>Main finding: LLM (Gemini 3.5 Flash-Lite) reliably uses PQC APIs
+across 5 languages and 3 tasks.</p>
+<p>Consistency:</p>
+<p>· 5/5 languages 100%
+· 3/3 tasks 100%</p>
+<p>Caveats:</p>
+<p>· Static detection only (no compilation/execution)
+· 100% pass rate interpretation caution
+· 20/60 task3 truncated (max_tokens issue)</p>
+<p>7.3 Significance</p>
+<p>For LLM-assisted PQC migration:</p>
+<p>· LLMs are capable — good news
+· But: verification is essential
+· Static analysis is necessary but not sufficient</p>
+<p>For measurement methodology:</p>
+<p>· Frozen protocol + hashes = reproducibility
+· Dual verdict (L1 + T3) = nuanced classification
+· Failure preservation = audit trail</p>
+<p>7.4 Closing</p>
+<p>PQC migration is a pressing challenge. LLMs can help — but we must
+measure, verify, and understand limitations. LLMPolyPQC provides
+a starting point.</p>
+<p>Notes</p>
+<p>· Length target: ~500-800 words
+· To add: final citation block
+· To add: acknowledgments</p>
+<div style='page-break-after: always;'></div>
+
+<ol start="8">
+<li>Future Work</li>
+</ol>
+<p>8.1 Immediate Extensions</p>
+<p>v1.1 — Fix Truncated Task3</p>
+<p>· Change: max_tokens=4096 (from 2048)
+· Rationale: 20/60 task3 truncated (33%)
+· Impact: New corpus for task3 — but breaks protocol v1.0
+· Status: Requires v1.1 protocol + full task3 re-generation</p>
+<p>Multi-Model Comparison</p>
+<p>· Models: GPT-6.2 Sol, Claude, Gemini 3.5 Flash-Lite
+· Design: Same tasks, same protocol
+· Expected: Comparison of pass rates, failure modes</p>
+<p>Compilation + Runtime Testing</p>
+<p>· Method: For each artifact, attempt:
+  · Compile (language-specific toolchain)
+  · Execute unit tests
+  · Verify PQC correctness (e.g., encapsulate/decapsulate round-trip)
+· Impact: Distinguish "PQC API used" vs "PQC code works"</p>
+<p>8.2 Methodological Extensions</p>
+<p>Security Analysis</p>
+<p>· Beyond static detection: side-channel, constant-time, parameter validation
+· Tools: ctgrind, dudect, custom checks</p>
+<p>Hybrid Verification (T3 v2.0)</p>
+<p>· Current: heuristic combination evidence
+· Future: data-flow analysis (track shared secret through code)</p>
+<p>Larger Corpus (N=1000+)</p>
+<p>· Current: N=160
+· Target: N=1000+ for statistical power
+· Design: 5 languages × 10 tasks × 20 runs</p>
+<p>Expanded Task Set</p>
+<p>· Current: 3 tasks (KEM, SIG, Hybrid)
+· Future: X25519→ML-KEM, RSA→SLH-DSA, TLS/QUIC hybrid, key derivation,
+  parameter validation</p>
+<p>8.3 New Languages</p>
+<p>· C++: template-heavy PQC (OpenSSL BoringSSL)
+· Swift: Apple crypto
+· Kotlin: JVM PQC
+· JavaScript/TypeScript: Node.js PQC</p>
+<p>8.4 LLM-Specific</p>
+<p>Prompt Engineering</p>
+<p>· Question: Do better prompts yield better artifacts?
+· Test: Compare prompt versions (v1.0 vs v1.1)</p>
+<p>Fine-Tuning</p>
+<p>· Question: Can fine-tuning improve PQC migration?
+· Method: Train on verified PQC samples</p>
+<p>Multi-Agent</p>
+<p>· Question: Do multiple LLM agents improve quality?
+· Test: Plan → code → review → fix cycle</p>
+<p>8.5 Deployment</p>
+<p>Real-World Corpus</p>
+<p>· Source: GitHub PQC PRs (Kyber, Dilithium, liboqs)
+· Method: Extract LLM-generated PRs, evaluate
+· Impact: Real-world vs synthetic comparison</p>
+<p>Integration with CI/CD</p>
+<p>· Idea: Add LLMPolyPQC as pre-commit hook
+· Method: Detect PQC usage in LLM-generated code
+· Impact: Real-time verification</p>
+<p>8.6 Long-Term Research</p>
+<p>· LLM code correctness: Beyond PQC — general framework
+· Adversarial prompts: Test LLM robustness
+· Provenance: Track LLM-generated code in production
+· Certification: Formal verification of PQC code</p>
+<hr />
+<p>End of Future Work</p>
+</body>
+</html>

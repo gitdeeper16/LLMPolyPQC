@@ -38,3 +38,21 @@ TBD
 ## Citation
 
 TBD (after submission)
+
+## PDF
+
+- **[LLMPolyPQC_v1.0.pdf](LLMPolyPQC_v1.0.pdf)** — full paper
+  - 26 pages, 404 KB
+  - 9 sections + 7 figures
+  - Built with WeasyPrint from Markdown sources
+  - Cover page + page numbers + headers
+- [LLMPolyPQC_v1.0.html](LLMPolyPQC_v1.0.html) — HTML source (debugging)
+- [build_pdf.py](build_pdf.py) — build script (WeasyPrint)
+
+## Rebuild
+
+```
+python3 paper/build_pdf.py
+# → paper/LLMPolyPQC_v1.0.pdf
+```
+
