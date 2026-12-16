@@ -11,6 +11,7 @@ doi: "10.6084/m9.figshare.35342395"
 url: "https://doi.org/10.6084/m9.figshare.35342395"
 repository-code: "https://github.com/gitdeeper16/LLMPolyPQC"
 website: "https://llmpolypqc.netlify.app/"
+preregistration: "https://aspredicted.org/he64nd.pdf"
 keywords:
   - "post-quantum cryptography"
   - "LLM"

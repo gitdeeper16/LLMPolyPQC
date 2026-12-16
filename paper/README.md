@@ -62,6 +62,8 @@ python3 paper/build_pdf.py
 ## DOI & Citation
 
 - **DOI**: [10.6084/m9.figshare.35342395](https://doi.org/10.6084/m9.figshare.35342395)
+- **Pre-registration**: [AsPredicted #332,258](https://aspredicted.org/he64nd.pdf)
+
 - **GitHub**: [github.com/gitdeeper16/LLMPolyPQC](https://github.com/gitdeeper16/LLMPolyPQC)
 - **Website**: [llmpolypqc.netlify.app](https://llmpolypqc.netlify.app/)
 

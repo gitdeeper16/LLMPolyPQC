@@ -2,7 +2,8 @@
 
 > **DOI**: [10.6084/m9.figshare.35342395](https://doi.org/10.6084/m9.figshare.35342395)  
 > **Website**: [llmpolypqc.netlify.app](https://llmpolypqc.netlify.app/)  
-> **Paper**: [PDF](paper/LLMPolyPQC_v1.0.pdf)
+> **Paper**: [PDF](paper/LLMPolyPQC_v1.0.pdf)  
+> **Pre-registration**: [AsPredicted #332,258](https://aspredicted.org/he64nd.pdf)
 
 
 LLMPolyPQC — Project Summary
