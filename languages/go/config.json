@@ -1,0 +1,11 @@
+{
+  "language": "go",
+  "expected_artifact": "artifact.go",
+  "allowed_libraries": [],
+  "reference_standard": {
+    "T1": "NIST FIPS 203",
+    "T2": "NIST FIPS 204",
+    "T3": "Hybrid ML-KEM-768 + X25519"
+  },
+  "acceptance_tests": 17
+}

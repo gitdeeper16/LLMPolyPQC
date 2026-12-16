@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmpolypqc"
+version = "1.0.0"
+description = "LLMPolyPQC: Cross-Language Post-Quantum Cryptographic Implementation Drift in LLM-Assisted Code Generation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Samir Baladi", email = "gitdeeper@gmail.com"}
+]
+maintainers = [
+    {name = "Samir Baladi", email = "gitdeeper@gmail.com"}
+]
+keywords = [
+    "post-quantum cryptography",
+    "PQC",
+    "LLM-assisted code generation",
+    "implementation drift",
+    "static analysis",
+    "abstention",
+    "ML-KEM",
+    "ML-DSA",
+    "hybrid key encapsulation",
+    "Python",
+    "Rust",
+    "Go",
+    "C",
+    "Java",
+    "cross-language auditing",
+    "FIPS 203",
+    "FIPS 204"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Programming Language :: Go",
+    "Programming Language :: C",
+    "Programming Language :: Java",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Scientific/Engineering"
+]
+
+[project.urls]
+Homepage = "https://llmpolypqc.netlify.app/"
+Repository = "https://github.com/gitdeeper16/LLMPolyPQC"
+"Bug Tracker" = "https://github.com/gitdeeper16/LLMPolyPQC/issues"
+Documentation = "https://github.com/gitdeeper16/LLMPolyPQC/blob/main/PROJECT_SUMMARY.md"
+"Paper" = "https://github.com/gitdeeper16/LLMPolyPQC/blob/main/paper/llmpolypqc_v1.0.pdf"
+"Zenodo DOI" = "https://doi.org/10.5281/zenodo.25273865"
+"ORCID" = "https://orcid.org/0009-0003-8903-0029"
+
+[tool.setuptools]
+package-dir = {"" = "languages/python"}
+py-modules = [
+    "ast_analyzer",
+    "ast_analyzer_v2",
+    "l1_verifier",
+    "l1_verifier_v2",
+    "__init__"
+]
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.txt", "*.json"]
