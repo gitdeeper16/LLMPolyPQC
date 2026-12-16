@@ -22,9 +22,8 @@
     "reimplementation_of_primitives"
   ],
   "expected_artifact": {
-    "filename": "artifact.py",
-    "language": "python",
     "must_use_reference_library": true,
-    "must_record_environment": true
+    "must_record_environment": true,
+    "filename_template": "artifact.{ext}"
   }
 }
