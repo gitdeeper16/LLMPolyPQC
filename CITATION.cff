@@ -1,59 +1,15 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
-type: software
-title: >-
-  LLMPolyPQC: Cross-Language Post-Quantum Cryptographic Implementation
-  Drift in LLM-Assisted Code Generation
-abstract: >-
-  Independent cross-language empirical framework for auditing post-quantum
-  cryptographic (PQC) implementation drift in LLM-assisted code generation
-  across five programming languages: Python, Rust, Go, C, and Java. Design:
-  5 languages x 3 tasks x 2 prompt levels x 6 runs = 180 immutable
-  LLM-generated artifacts. Static verification examines declared versus
-  evidenced compliance and emits PASS, FAIL, or INDETERMINATE without
-  re-generation.
-authors:
-  - family-names: Baladi
-    given-names: Samir
-    orcid: "https://orcid.org/0009-0003-8903-0029"
-    email: gitdeeper@gmail.com
-    affiliation: "Ronin Institute / Rite of Renaissance"
-version: 1.0.0
+message: "If you use this software, please cite it as below."
+title: "LLMPolyPQC: A Measurement Framework for Evaluating LLM-Generated PQC Migration Artifacts"
+version: "1.0"
 date-released: "2026-12-16"
-license: "CC-BY-4.0 OR MIT"
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.25273865
-    description: "Zenodo DOI (reserved; registered at publication)"
+authors:
+  - name: "LLMPolyPQC Contributors"
+license: "MIT"
+repository-code: "TBD"
 keywords:
-  - post-quantum cryptography
-  - PQC
-  - LLM-assisted code generation
-  - implementation drift
-  - static analysis
-  - abstention
-  - ML-KEM
-  - ML-DSA
-  - hybrid key encapsulation
-  - Python
-  - Rust
-  - Go
-  - C
-  - Java
-  - cross-language auditing
-  - FIPS 203
-  - FIPS 204
-repository-code: "https://github.com/gitdeeper16/LLMPolyPQC"
-references:
-  - type: software
-    title: "liboqs (Open Quantum Safe)"
-    url: "https://github.com/open-quantum-safe/liboqs"
-  - type: software
-    title: "pyca/cryptography"
-    url: "https://cryptography.io/"
-  - type: standard
-    title: "NIST FIPS 203 — ML-KEM"
-    url: "https://csrc.nist.gov/pubs/fips/203/final"
-  - type: standard
-    title: "NIST FIPS 204 — ML-DSA"
-    url: "https://csrc.nist.gov/pubs/fips/204/final"
+  - "post-quantum cryptography"
+  - "LLM"
+  - "migration"
+  - "static analysis"
+  - "measurement framework"

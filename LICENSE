@@ -1,22 +1,6 @@
-LLMCryptoDrift — Split License
+MIT License
 
-Documentation and manuscript (PROJECT_SUMMARY.md, AUTHORS.md,
-CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, INSTALL.md,
-DEPLOY.md, INVENTORY.md, pilot/METHODOLOGY.md, pilot/ENVIRONMENT.md,
-pilot/DECISIONS_v1.md, pilot/PILOT_v0.1_REPORT.md,
-pilot/PILOT_v0.2_COMPARATIVE_REPORT.md,
-pilot/verification/L1_implementation/AST_ANALYZER_SPEC_v0.2.md,
-pilot/verification/L1_implementation/T3_HYBRID_SPEC_v0.2.md):
-
-    Creative Commons Attribution 4.0 International (CC BY 4.0)
-    https://creativecommons.org/licenses/by/4.0/
-
-Code (pilot/run_pilot.py, pilot/verification/**, pilot/tasks/**/task_spec.json,
-and any future script):
-
-    MIT License
-
-Copyright (c) 2026 Samir Baladi
+Copyright (c) 2026 LLMPolyPQC Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
