@@ -1,0 +1,28 @@
+\thispagestyle{fancy}
+\begin{center}
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[10pt]
+{\LARGE\bfseries\color{navy} LLMPolyPQC: A Measurement Framework for Evaluating LLM-Generated Post-Quantum Cryptography Migration Artifacts Across Five Programming Languages\par}
+\vspace{6pt}{\color{navy}\rule{\linewidth}{0.5pt}}\\[14pt]
+{\Large\textbf{Samir Baladi}}\\[3pt]
+Principal Investigator, Lead Developer\\
+Interdisciplinary AI Researcher\\
+Ronin Institute / Rite of Renaissance\\
+Email: gitdeeper@gmail.com\\
+ORCID: 0009-0003-8903-0029\\[10pt]
+\begin{tabular}{rl}
+\textbf{DOI:} & \href{https://doi.org/10.5281/zenodo.25273865}{10.5281/zenodo.25273865}\\
+\textbf{Version:} & 1.0 (Pilot corpus v1.0)\\
+\textbf{License:} & CC BY 4.0\\
+\textbf{Date:} & 16 December 2026\\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\begin{center}\textbf{Abstract}\end{center}
+\begin{quote}\small\noindent
+Migration from classical to post-quantum cryptography (PQC) is a large software-engineering task, and large language models (LLMs) are increasingly used to assist it. Whether the code they produce actually uses the standardised algorithms, and handles hybrid constructions, is largely unmeasured. We present LLMPolyPQC, a measurement framework for LLM-generated PQC migration artifacts. The framework fixes a generation protocol (five languages, three migration tasks, twelve runs per cell, one generator, hashed prompts and artifacts) and evaluates frozen artifacts with three components: an L1 verifier that detects PQC API usage in Python, Rust, Go, C and Java (49 unit tests), a T3 classifier that assigns hybrid key-encapsulation verdicts from three requirements (35 unit tests), and a derive\_final rule that combines both into a final verdict. In a pilot of 180 requests to one generator, 160 responses were evaluable and 20 (all of the hybrid task) were truncated at the 2048-token limit. All 160 evaluable artifacts passed static detection: 60 PQC\_PURE\_PASS, 60 PQC\_SIG\_PASS and 40 HYBRID\_PASS, and every language and task reached 100\%. We argue that this result must be read narrowly. A pass verdict means that PQC library usage was detected, not that the code compiles, runs or is secure; the analyzer was corrected during the pilot; the truncated artifacts bound the overall pass rate between 88.9\% and 100\%; and the hybrid task in C rests on a single evaluable artifact. We report Wilson intervals, bounds under truncation, a reconciliation of internal inconsistencies, and a staged roadmap towards compilation, execution and security assessment.
+\end{quote}
+\vspace{2pt}\noindent\small\textbf{Keywords:} post-quantum cryptography; large language models; code generation; migration; static analysis; hybrid key encapsulation; measurement framework.
+\normalsize
+\newpage
+\tableofcontents
+\newpage
