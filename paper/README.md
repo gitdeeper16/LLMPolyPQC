@@ -67,7 +67,8 @@ python3 paper/build_pdf.py
 - **Zenodo**: [10.5281/zenodo.25273865](https://doi.org/10.5281/zenodo.25273865)
 
 - **GitHub**: [github.com/gitdeeper16/LLMPolyPQC](https://github.com/gitdeeper16/LLMPolyPQC)
-- **Website**: [llmpolypqc.netlify.app](https://llmpolypqc.netlify.app/)
+- **Website (primary)**: [gitdeeper16.github.io/LLMPolyPQC](https://gitdeeper16.github.io/LLMPolyPQC/)
+- **Website (backup)**: [llmpolypqc.netlify.app](https://llmpolypqc.netlify.app/)
 
 ### BibTeX
 

@@ -454,7 +454,8 @@ Gitea https://gitea.com/gitdeeper16/LLMPolyPQC
 Codeberg https://codeberg.org/gitdeeper16/LLMPolyPQC
 Bitbucket https://bitbucket.org/gitdeeper16/LLMPolyPQC
 PyPI https://pypi.org/project/llmpolypqc/
-Website https://llmpolypqc.netlify.app/
+Website (primary) https://gitdeeper16.github.io/LLMPolyPQC/
+Website (backup) https://llmpolypqc.netlify.app/
 
 What this project does not claim
 
