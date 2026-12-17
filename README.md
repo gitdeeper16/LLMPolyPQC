@@ -556,23 +556,6 @@ Pilot v1.0 complete. v1.1 deferred.
 
 ---
 
-Mobile reports view
-
-<p align="center">
-  <a href="figures/fig1_pipeline.png">
-    <img src="figures/fig1_pipeline.png" alt="LLMPolyPQC v1.0: mobile view" width="320">
-  </a>
-</p>
-
-<p align="center">
-  <em>LLMPolyPQC v1.0: pipeline report on mobile. Select the image to open the full desktop page.</em>
-</p>
-
----
-
-
----
-
 ## Mobile reports view
 
 <p align="center">
