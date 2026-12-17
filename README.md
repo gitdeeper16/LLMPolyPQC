@@ -570,3 +570,19 @@ Mobile reports view
 
 ---
 
+
+---
+
+## Mobile reports view
+
+<p align="center">
+  <a href="figures/site-desktop-v1.0.png">
+    <img src="figures/site-preview-v1.0-opt.png" alt="LLMPolyPQC v1.0: mobile view" width="320">
+  </a>
+</p>
+
+<p align="center">
+  <em>LLMPolyPQC v1.0: manuscript reports on mobile. Select the image to open the full desktop page.</em>
+</p>
+
+---
