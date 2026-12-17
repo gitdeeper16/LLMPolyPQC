@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "llmpolypqc"
 version = "1.0.0"
-description = "LLMPolyPQC: Cross-Language Post-Quantum Cryptographic Implementation Drift in LLM-Assisted Code Generation"
+description = "LLMPolyPQC: A Measurement Framework for Evaluating LLM-Generated Post-Quantum Cryptography Migration Artifacts"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -18,8 +18,9 @@ maintainers = [
 keywords = [
     "post-quantum cryptography",
     "PQC",
+    "LLM",
     "LLM-assisted code generation",
-    "implementation drift",
+    "PQC migration",
     "static analysis",
     "abstention",
     "ML-KEM",
@@ -32,10 +33,11 @@ keywords = [
     "Java",
     "cross-language auditing",
     "FIPS 203",
-    "FIPS 204"
+    "FIPS 204",
+    "measurement framework"
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
@@ -58,9 +60,12 @@ classifiers = [
 Homepage = "https://llmpolypqc.netlify.app/"
 Repository = "https://github.com/gitdeeper16/LLMPolyPQC"
 "Bug Tracker" = "https://github.com/gitdeeper16/LLMPolyPQC/issues"
-Documentation = "https://github.com/gitdeeper16/LLMPolyPQC/blob/main/PROJECT_SUMMARY.md"
-"Paper" = "https://github.com/gitdeeper16/LLMPolyPQC/blob/main/paper/llmpolypqc_v1.0.pdf"
+Documentation = "https://github.com/gitdeeper16/LLMPolyPQC/blob/main/README.md"
+"Project Summary" = "https://github.com/gitdeeper16/LLMPolyPQC/blob/main/PROJECT_SUMMARY.md"
+"Paper" = "https://github.com/gitdeeper16/LLMPolyPQC/blob/main/paper/LLMPolyPQC_Paper_v1.0.pdf"
 "Zenodo DOI" = "https://doi.org/10.5281/zenodo.25273865"
+"Figshare DOI" = "https://doi.org/10.6084/m9.figshare.35342395"
+"OSF DOI" = "https://doi.org/10.17605/OSF.IO/TCYM7"
 "ORCID" = "https://orcid.org/0009-0003-8903-0029"
 
 [tool.setuptools]
@@ -68,10 +73,12 @@ package-dir = {"" = "languages/python"}
 py-modules = [
     "ast_analyzer",
     "ast_analyzer_v2",
+    "ast_analyzer_v3",
     "l1_verifier",
     "l1_verifier_v2",
+    "t3_hybrid",
     "__init__"
 ]
 
 [tool.setuptools.package-data]
-"*" = ["*.md", "*.txt", "*.json"]
+"*" = ["*.md", "*.txt", "*.json", "*.cff", "*.png", "*.pdf"]
